@@ -13,10 +13,17 @@ Track class attendance week by week, and see your best class test (CT) marks.
 
 It starts with the routine of IPE 24, Section A, Level 2 Term 2, at BUET.
 
+## Install it as an app
+
+- **Android or computer (Chrome, Edge):** press **Install app** on the page.
+- **iPhone or iPad:** press Share, then **Add to Home Screen**.
+
+After the first visit it also opens without internet.
+
 ## Your data
 
 Your marks and notes stay in your own browser on your own device. Nothing is sent anywhere. Clearing the browser data erases them, so open **Backup** and copy your data now and then.
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript in one file, `index.html`. I made it with the help of AI.
+Plain HTML, CSS and JavaScript in `index.html`. `sw.js` keeps it working offline, and `manifest.webmanifest` makes it installable. I made it with the help of AI.
