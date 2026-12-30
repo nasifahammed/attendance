@@ -210,7 +210,7 @@ function count(el,to,show){const t=tween[el.id]??={v:null};cancelAnimationFrame(
   const t0=performance.now(),step=n=>{const k=Math.min(1,(n-t0)/420),e=1-(1-k)**3;el.textContent=show(k<1?from+(to-from)*e:to);if(k<1)t.f=requestAnimationFrame(step)};t.f=requestAnimationFrame(step)}
 const width={};
 
-const cfg=()=>({start:'2027-01-02',weeks:14,target:75,ct:{},...S.settings});
+const cfg=()=>({start:'2027-01-02',weeks:14,target:90,ct:{},...S.settings});
 const ctCfg=c=>cfg().ct[c[0]]||plan(c[2]);
 const day=(w,d)=>{const [y,m,n]=cfg().start.split('-').map(Number);return new Date(y,m-1,n+(w-1)*7+d)};
 const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
