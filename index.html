@@ -91,7 +91,7 @@ textarea{display:block;width:100%;height:92px;font-size:16px;margin:10px 0;resiz
 @media(max-width:900px){.course{grid-template-columns:minmax(0,1fr) 100px}.course .bar,.course .say{grid-column:1/-1}.course .bar{grid-row:2}.ct{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.band{padding:20px 0}header [data-v] p{display:inline}header [data-v]>div{display:inline-block;margin-right:10px}
 .top,.top .row{width:100%}.top .row{display:grid;grid-template-columns:1fr 1fr}.top .btn{padding:6px 4px}#allp{order:1}#undo{order:2}
-#guide{padding:6px 14px}#allp{font-size:14px}#grid .c{padding:8px 4px}#grid .c[data-s=a]{padding:7px 3px}#guide ul{grid-template-columns:1fr 1fr}
+#guide{padding:6px 14px}#allp{font-size:14px}#grid{gap:4px}#grid .c{padding:8px 4px}#grid .c b{font-size:13px}#grid .c[data-s=a]{padding:7px 3px}#guide ul{grid-template-columns:1fr 1fr}
 #xc,#xadd,#bcopy,#brest,#bclear,#esave,#ecancel,#ecopy,#eload,#eblank,#edef,#etadd,#etdel{flex:1 1 auto}
 .ec{grid-template-columns:minmax(0,1fr) 126px 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ec [data-f=name]{grid-column:1/-1;grid-row:2}.tch{display:none}.c b{letter-spacing:-.1em}#notes label{grid-template-columns:minmax(0,1fr)}.wrap{display:block}.word{writing-mode:horizontal-tb;transform:none;position:static;justify-self:start;font-size:min(11.4vw,72px);margin:28px 0 0;-webkit-text-stroke-width:1.2px}nav{margin-top:18px;gap:4px}nav a{font-size:13px;letter-spacing:-.03em}header{padding-top:24px!important}}
 </style></head><body>
@@ -154,7 +154,7 @@ const $=i=>document.getElementById(i);
 const DAYS=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],MAX=20,WORD={p:'Present',a:'Absent',c:'No class'};
 const DEF={title:'IPE 24, Section A. Level 2, Term 2',
   courses:[['ME 243','Mechanics of Solids',3],['ME 265','Thermodynamics and Heat Transfer',4],['IPE 205','Manufacturing Processes I',3],['IPE 207','Probability and Statistics',4],['IPE 209','Engineering Economy',2]].map(c=>({id:c[0],code:c[0],name:c[1],cr:c[2]})),
-  times:[{id:2,t:'9:00'},{id:3,t:'10:00'},{id:4,t:'11:00'},{id:5,t:'12:00'}],
+  times:[{id:1,t:'8:00'},{id:2,t:'9:00'},{id:3,t:'10:00'},{id:4,t:'11:00'},{id:5,t:'12:00'}],
   slots:{Sat2:'ME 265',Sat3:'ME 243',Sun2:'ME 243',Sun3:'ME 265',Sun4:'IPE 207',Sun5:'IPE 207',Mon2:'IPE 205',Mon3:'ME 265',Mon4:'IPE 205',Mon5:'IPE 209',Tue2:'ME 243',Tue3:'IPE 205',Wed2:'ME 265',Wed3:'IPE 209',Wed4:'IPE 207',Wed5:'IPE 207'}};
 const TEACH={Sun4:'SP',Sun5:'SP',Mon2:'NRD',Mon4:'AKMM',Mon5:'SMA',Tue3:'MA',Wed3:'NA',Wed4:'SP',Wed5:'SP'};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -192,6 +192,8 @@ function cleanRoutine(o){if(!o||!Array.isArray(o.courses)||!Array.isArray(o.time
   const str=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',ids={},courses=[],times=[],slots={};
   o.courses.slice(0,20).forEach(c=>{const code=str(c?.code,16);if(!code||typeof c.id!=='string'||!CID.test(c.id)||ids['$'+c.id])return;ids['$'+c.id]=1;courses.push({id:c.id,code,name:str(c.name,80),cr:typeof c.cr==='number'&&c.cr>=.5&&c.cr<=10?c.cr:3})});
   o.times.slice(0,12).forEach(t=>{if(Number.isInteger(t?.id)&&t.id>0&&t.id<100&&!times.some(x=>x.id===t.id))times.push({id:t.id,t:str(t.t,12)||'Class'})});
+  // Routines saved before the 8:00 slot existed get it, empty.
+  if(times[0]?.id===2&&times[0].t==='9:00'&&!times.some(t=>t.id===1))times.unshift({id:1,t:'8:00'});
   if(!courses.length||!times.length)return null;
   DAYS.forEach(n=>times.forEach(t=>{const c=o.slots[n+t.id];if(typeof c==='string'&&ids['$'+c])slots[n+t.id]=c}));
   return{title:str(o.title,80),courses,times,slots}}
@@ -214,7 +216,8 @@ function change(id,data){if(!ready)return;undo.push([id,S[id]||(id[0]==='w'?{m:{
 
 function grid(){const k=W(week),n=cfg().weeks,last=R.length?R[R.length-1].d:4;
   $('wk').textContent='Week '+week+' of '+n;$('dates').textContent=fmt(day(week,0))+' to '+fmt(day(week,last))+' '+day(week,last).getFullYear();
-  $('grid').style.gridTemplateColumns=`${innerWidth<641?48:54}px repeat(${T.length},minmax(${T.length>4?'74px':'0'},1fr))`;
+  const phone=innerWidth<641,used=T.map((t,i)=>R.some(r=>r.row[i])),wide=phone&&used.filter(Boolean).length>4;
+  $('grid').style.gridTemplateColumns=(phone?'44px ':'54px ')+used.map(u=>phone&&!u?'38px':`minmax(${wide?'74px':'0'},1fr)`).join(' ');
   $('grid').innerHTML=!R.length?'<p style="grid-column:1/-1">Your routine is empty. Press "Edit my routine" to fill it in.</p>':'<div></div>'+T.map(t=>`<div class="h">${esc(t.t)}</div>`).join('')+R.map(r=>`<button class="h day" id="d${r.d}" data-day="${r.d}" aria-label="Mark ${r.n} present">${r.n}<small>${fmt(day(week,r.d))}</small></button>`+r.row.map(s=>{if(!s)return'<div></div>';const v=WORD[k.m[s.id]]?k.m[s.id]:'';
     return`<button class="c ${s.c[4]}" id="${s.id}" data-slot="${s.id}" data-s="${v}" aria-label="${s.c[3]} ${r.n} ${s.t}: ${WORD[v]||'not marked'}"><b>${s.c[3]}</b><i>${WORD[v]||(s.teach?`<span class="tch">${s.teach}</span>`:'')}</i></button>`}).join('')).join('');
   $('extra').innerHTML=k.x.map((e,i)=>{const c=C.find(c=>c[0]===e.c);return c?`<button class="c ${c[4]}" id="x${i}" data-x="${i}" data-s="${e.s==='a'?'a':'p'}"><b>${c[3]}</b><i>Extra: ${e.s==='a'?'absent':'present'}</i></button>`:''}).join('')+(k.x.length?'<span class="dim">Tap an absent extra class to remove it.</span>':'');
@@ -359,6 +362,7 @@ async function boot(){render();
       S=n;if(q.metadata?.fromCache&&!ready){render();return}
       if(!ready){clearTimeout(t);put(MODE,'account');$('msg').textContent='Changes save to your account automatically.';open()}else render()},fail)
   }catch{fail()}}
+matchMedia('(max-width:640px)').addEventListener('change',()=>render());
 $('guide').open=get('attendance-guide')!=='hidden';
 $('guide').addEventListener('toggle',()=>put('attendance-guide',$('guide').open?'shown':'hidden'));
 function view(){const v={'#ct-marks':'ct','#edit-routine':'edit','#backup':'backup'}[location.hash]||'attendance',ct=v==='ct';flush?.();
