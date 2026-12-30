@@ -1,1 +1,22 @@
-# attendance
+# Attendance and CT tracker
+
+Track class attendance week by week, and see your best class test (CT) marks.
+
+**[Open the tracker](https://nasifahammed.github.io/attendance/)**
+
+## What it does
+
+- Tap a class to mark it present, absent or not held.
+- See the attendance for each course, and how many classes you can miss.
+- Write CT marks. The best ones are counted for you.
+- Change the routine for any class, and share it with classmates as a code.
+
+It starts with the routine of IPE 24, Section A, Level 2 Term 2, at BUET.
+
+## Your data
+
+Your marks and notes stay in your own browser on your own device. Nothing is sent anywhere. Clearing the browser data erases them, so open **Backup** and copy your data now and then.
+
+## How it is built
+
+Plain HTML, CSS and JavaScript in one file, `index.html`. I made it with the help of AI.

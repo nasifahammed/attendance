@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Attendance and CT tracker</title>
+<meta name="description" content="Track class attendance week by week and see your best CT marks. Starts with the IPE 24 Section A routine, and works for any class.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310457f'/%3E%3Cpath d='M16 33l11 11 21-24' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Orbitron:wght@700&display=swap">
+<style>
+:root{--ink:#f2f7fb;--dim:#a9bccb;--line:rgba(190,220,245,.24);--solid:#091a2b;--head:rgba(140,185,235,.15);--me:rgba(96,150,255,.2);--ipe:rgba(60,205,155,.17);--meS:#7dadff;--ipeS:#4fd1a3;--on:#04121f;--red:#ff8d84;--field:rgba(4,14,24,.6);--disp:Orbitron,"Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:#050f14}
+body{margin:0;color-scheme:dark;color:var(--ink);font:16px/1.5 "Geist Mono",Consolas,monospace;letter-spacing:-.02em;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70vmax 60vmax at 0 0,#10457f,transparent),radial-gradient(60vmax 60vmax at 100% 0,#0b3a78,transparent),radial-gradient(60vmax 50vmax at 100% 100%,#0a4553,transparent),#050f14}
+.wrap{display:grid;grid-template-columns:clamp(84px,12vw,150px) minmax(0,1fr);gap:clamp(16px,3vw,48px);max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+.word{font:700 min(9vw,11vh,104px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px #d5e8fb;writing-mode:vertical-rl;transform:rotate(180deg);position:sticky;top:40px;height:max-content;margin-top:48px;justify-self:center;white-space:nowrap}
+.band{padding:28px 0}
+[hidden]{display:none!important}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px;padding:6px;border:1px solid var(--line);border-radius:20px;background:var(--field)}
+nav a{display:grid;place-items:center;min-height:52px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:clamp(14px,2.2vw,19px);text-align:center}
+nav a:hover{background:var(--head)}nav a[aria-current]{background:#fff;color:var(--on)}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end;padding-top:36px!important}
+h1,h2,#all,#ctall,.big,nav a{font-family:var(--disp);letter-spacing:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}h2{font-size:23px;line-height:1.2;margin:0 0 6px}
+p{margin:0}.dim{color:var(--dim);font-size:14px}
+#all,#ctall{font-size:clamp(36px,6vw,54px);font-weight:700;line-height:1.1}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn,select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--field);padding:6px 14px}
+select option{background:var(--solid)}
+.btn:hover{border-color:#fff}:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top{justify-content:space-between;margin-bottom:14px}
+.scroll{overflow-x:auto}
+#grid{display:grid;gap:6px;margin-block:14px}
+#grid .h{background:var(--head);color:#fff;border-radius:14px;text-align:center;font-weight:600;font-size:14px;padding:7px 2px}
+#grid .day{border:0;min-height:76px;line-height:1.3}#grid .day:hover{background:var(--line)}
+#grid .day small{display:block;font-size:13px;font-weight:400;letter-spacing:-.05em}
+.c{border:1px solid var(--line);border-radius:14px;background:var(--soft);text-align:start;padding:8px 6px;min-height:76px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.2;letter-spacing:-.05em}
+.c:hover{border-color:#fff}
+.c b{font-size:clamp(14px,2.2vw,18px)}
+.c i{font-style:normal}
+.k0{--soft:var(--me);--strong:var(--meS)}.k1{--soft:var(--ipe);--strong:var(--ipeS)}.k2{--soft:rgba(240,190,80,.17);--strong:#f0c668}.k3{--soft:rgba(240,130,190,.17);--strong:#f29ac8}
+.c[data-s=p]{background:var(--strong);color:var(--on);border-color:transparent}
+.c[data-s=a]{background:var(--field);color:var(--red);border:2px solid var(--red);padding:7px 5px}
+.c[data-s=c]{background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 9px);color:var(--dim)}
+.c[data-s=c] b{text-decoration:line-through}
+#extra .c{width:112px}
+button,a,summary,select{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}
+#guide{padding:8px 16px;border:1px solid var(--line);border-radius:18px;background:var(--field)}#guide summary{display:flex;justify-content:space-between;align-items:center;gap:12px}#guide summary::-webkit-details-marker{display:none}#guide summary::after{content:"Show";font-size:14px;font-weight:400;color:var(--dim);text-decoration:underline}#guide[open] summary::after{content:"Hide"}#guide p+p{margin:6px 0}
+#guide ul{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#guide .c{min-height:0;padding:9px 12px;font-size:15px;letter-spacing:-.03em;justify-content:start}#guide .c b{font-size:15px;text-decoration:none;letter-spacing:-.03em}
+#grid .day,#e-grid b{position:sticky;left:0;z-index:1;background:#1b3147!important}#grid .day:hover{background:#2c4a68!important}
+#notes{margin-bottom:18px}#notes:not(:empty){padding:0 16px 12px;border:2px solid #ffcb52;border-radius:18px;background:#2b2410;overflow:hidden}
+#notes h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:18px;margin:0 -16px 8px;padding:10px 16px;background:#ffcb52;color:#1d1602}#notes h3 span{font-size:15px}
+#notes input{border:2px solid #ffcb52;background:#120f06}#notes input::placeholder{color:#e3cf9b;opacity:1}#notes .has input{border-color:rgba(255,203,82,.4)}
+#notes label{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0}
+#notes input{width:100%;font-size:16px}
+.course{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) 100px minmax(0,1.5fr);gap:6px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.course strong,.ct strong{display:block;font-size:18px}
+.bar{position:relative;height:18px;background:var(--soft);border-radius:9px}
+.bar span{display:block;height:100%;background:var(--strong);border-radius:9px}
+.bar i{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff}
+.big{font-size:24px;font-weight:700;line-height:1.1;text-align:end}
+.low{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:4px;text-align:center}th.name{text-align:start;white-space:nowrap;position:sticky;left:0;background:var(--solid);padding-inline:10px 12px}
+#weeks button{min-width:46px;min-height:44px;border:0;background:none;border-radius:12px;font-weight:600;font-size:14px;padding:0}
+#weeks button:hover{background:var(--head)}#weeks button[aria-current=true]{background:#fff;color:var(--on)}
+#weeks td span{display:block;border-radius:8px;padding:5px 0;background:var(--soft)}
+#weeks td .full{background:var(--strong);color:var(--on)}#weeks td .miss{background:none;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2.4fr) minmax(0,1.3fr);gap:10px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.ct label{font-size:13px;color:var(--dim);width:58px}.ct input{display:block;width:58px;padding:6px 2px;text-align:center;font-size:16px}
+.ct input.best{background:var(--strong);color:var(--on);border-color:var(--strong);font-weight:700}
+.ct input[aria-invalid=true]{border:2px solid var(--red)}
+.ct .big{text-align:start}
+details{border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-size:18px;font-weight:600;min-height:44px}
+details label{font-size:14px;color:var(--dim)}details input{display:block;font-size:16px;color:var(--ink)}
+#set input[type=number]{width:96px}#set .row{align-items:end;margin-bottom:14px}#set .row b{width:76px;padding-bottom:10px}
+#edit h2{margin-top:30px}#edit label{font-size:14px;color:var(--dim)}#e-title{display:block;width:100%;max-width:520px;font-size:16px;color:var(--ink)}
+.ec{display:grid;grid-template-columns:150px minmax(0,1fr) 134px 48px;gap:8px;margin-top:8px}.ec input,.ec select{width:100%;font-size:16px}.ec select{padding:6px 2px 6px 8px}.ec button{padding:0;font-size:22px}.ec:last-child button{visibility:hidden}
+#e-pick{margin:12px 0}#e-pick button{min-height:48px;border:2px solid transparent;border-radius:14px;background:var(--soft);padding:4px 14px;font-weight:700;text-align:start;line-height:1.2}
+#e-pick small{display:block;font-size:13px;font-weight:400}#e-pick button[aria-pressed=true]{background:var(--strong);color:var(--on);border-color:#fff}
+#e-grid{display:grid;gap:6px;padding:3px}#e-grid b{display:grid;place-items:center;font-size:14px;background:var(--head);border-radius:12px}
+#e-grid input{width:100%;padding:4px 2px;text-align:center;font-size:16px;letter-spacing:-.06em}
+#e-grid button{min-height:46px;border:1px dashed var(--line);border-radius:12px;background:none;font-size:14px;font-weight:700;padding:2px;letter-spacing:-.07em;line-height:1.15}
+#e-grid button:hover{border-color:#fff}#e-grid button.on{background:var(--strong);color:var(--on);border:0}
+#e-bar{position:sticky;bottom:0;margin-top:28px;padding:12px 0;background:var(--solid);box-shadow:0 0 0 100vmax var(--solid);clip-path:inset(0 -100vmax);z-index:2}
+.main{background:#fff!important;color:var(--on);font-weight:700}
+#msg{min-height:21px}#bk>div{padding:20px 0;border-top:1px solid var(--line)}#bk>div:first-child{border:0;padding-top:0}#bk p{max-width:68ch}#bk .btn{margin-top:12px}#bk #bclear{color:var(--red);border-color:var(--red)}#bmsg{position:sticky;bottom:0;padding:12px 0;font-weight:600;background:var(--solid);box-shadow:0 0 0 100vmax var(--solid);clip-path:inset(0 -100vmax)}#bmsg:empty{display:none}
+textarea{display:block;width:100%;height:92px;font-size:16px;margin:10px 0;resize:vertical}
+@media(max-width:900px){.course{grid-template-columns:minmax(0,1fr) 100px}.course .bar,.course .say{grid-column:1/-1}.course .bar{grid-row:2}.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.band{padding:20px 0}header [data-v] p{display:inline}header [data-v]>div{display:inline-block;margin-right:10px}
+.top,.top .row{width:100%}.top .row{display:grid;grid-template-columns:1fr 1fr}.top .btn{padding:6px 4px}#allp{order:1}#undo{order:2}
+#guide{padding:6px 14px}#allp{font-size:14px}#grid .c{padding:8px 4px}#grid .c[data-s=a]{padding:7px 3px}#guide ul{grid-template-columns:1fr 1fr}
+#xc,#xadd,#bcopy,#brest,#bclear,#esave,#ecancel,#ecopy,#eload,#eblank,#edef,#etadd,#etdel{flex:1 1 auto}
+.ec{grid-template-columns:minmax(0,1fr) 126px 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ec [data-f=name]{grid-column:1/-1;grid-row:2}.tch{display:none}.c b{letter-spacing:-.1em}#notes label{grid-template-columns:minmax(0,1fr)}.wrap{display:block}.word{writing-mode:horizontal-tb;transform:none;position:static;justify-self:start;font-size:min(11.4vw,72px);margin:28px 0 0;-webkit-text-stroke-width:1.2px}nav{margin-top:18px;gap:4px}nav a{font-size:13px;letter-spacing:-.03em}header{padding-top:24px!important}}
+</style></head><body>
+<div class="wrap"><div class="word" id="word" aria-hidden="true">Attendance</div><main>
+<nav aria-label="Sections" data-v="attendance ct backup"><a id="go-attendance" href="#attendance" aria-current="page">Attendance</a><a id="go-ct" href="#ct-marks">CT marks</a><a id="go-backup" href="#backup">Backup</a></nav>
+<header class="band"><div><h1 id="title">My classes</h1><p id="lead">Choose a class to mark it.</p><p class="dim" id="ttl">IPE 24, Section A. Level 2, Term 2</p><button class="btn" id="eopen" data-v="attendance ct" style="margin-top:12px">Edit my routine</button></div><div data-v="attendance"><div id="all">–</div><p>overall attendance</p></div><div data-v="ct" hidden><div id="ctall">–</div><p>average CT so far</p></div></header>
+<p class="dim" id="msg" data-v="attendance ct" role="status">Loading your saved data…</p>
+
+<section class="band" data-v="attendance">
+<div class="row top"><div><h2 id="wk">Week 1</h2><p class="dim" id="dates"></p></div>
+<div class="row"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><button class="btn" id="allp">Mark week present</button><button class="btn" id="undo">Undo</button></div></div>
+<details id="guide" open><summary>How to mark a class</summary><p>Keep tapping the class box until it shows what you want.</p>
+<ul class="k0"><li class="c" data-s="p"><b>1 tap</b><i>Present</i></li><li class="c" data-s="a"><b>2 taps</b><i>Absent</i></li><li class="c" data-s="c"><b>3 taps</b><i>No class</i></li><li class="c"><b>4 taps</b><i>Empty again</i></li></ul>
+<p><strong>Went to every class that day?</strong> Tap the day name, such as Sat.</p>
+<p><strong>Class cancelled?</strong> Choose No class, then write the reason in the box under the routine.</p></details>
+<div class="scroll"><div id="grid"></div></div>
+<div id="notes"></div>
+<div class="row" id="extra"></div>
+<div class="row" style="margin-top:10px"><select id="xc" aria-label="Course for the extra class"></select><button class="btn" id="xadd">Add extra class</button></div>
+</section>
+
+<section class="band" data-v="attendance"><h2>Attendance by course</h2><p class="dim" id="tnote"></p><div id="courses" style="margin-top:12px"></div></section>
+
+<section class="band" data-v="attendance"><h2>Week by week</h2><p class="dim">Classes attended out of classes held. Tap a week to open it.</p><div class="scroll"><table id="weeks"></table></div></section>
+
+<section class="band" data-v="ct" hidden><h2>Marks by course</h2><p class="dim">Each CT is out of 20. Filled boxes are the best ones being counted. Enter 0 for a CT you missed.</p><div id="cts" style="margin-top:12px"></div></section>
+
+<section class="band" id="edit" data-v="edit" hidden style="padding:0">
+<div class="row"><button class="btn" id="eblank">Clear all, start new</button><button class="btn" id="edef">Use IPE 24 Section A routine</button></div>
+<label for="e-title" style="display:block;margin-top:18px">Class name<input id="e-title" maxlength="80" autocomplete="off" placeholder="CSE 23, Section B"></label>
+<h2>Step 1: Write your courses</h2><p class="dim">A new line appears as you type. The course name is optional.</p>
+<div id="e-courses"></div>
+<h2>Step 2: Fill in the routine</h2><p class="dim">Tap a course here, then tap every box where it has a class. Tap the box again to empty it.</p>
+<div class="row" id="e-pick"></div>
+<div class="scroll"><div id="e-grid"></div></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="etadd">Add a time</button><button class="btn" id="etdel">Remove last time</button><span class="dim">Tap a time at the top to change it.</span></div>
+<details style="margin-top:28px"><summary>Share with classmates, or use a code they sent</summary>
+<p class="dim">The code holds only the routine, never marks or attendance.</p>
+<label for="e-code">Routine code<textarea id="e-code" spellcheck="false" autocomplete="off"></textarea></label>
+<div class="row"><button class="btn" id="ecopy">Copy my routine code</button><button class="btn" id="eload">Use the pasted code</button></div></details>
+<div id="e-bar"><p id="emsg" role="status"></p><div class="row"><button class="btn main" id="esave">Save routine</button><button class="btn" id="ecancel">Cancel</button></div></div>
+</section>
+
+<section class="band" data-v="attendance ct"><details id="set"><summary>Settings</summary>
+<div class="row"><label>Week 1 starts<input type="date" id="s-start"></label><label>Weeks in term<input type="number" id="s-weeks" min="1" max="30"></label><label>Target attendance %<input type="number" id="s-target" min="1" max="100"></label></div>
+<div id="s-ct"></div><p class="dim" id="smsg" role="status"></p></details></section>
+
+<section class="band" data-v="backup" hidden id="bk">
+<div><h2>Who can see my data?</h2><p id="priv">Checking where your data is saved…</p></div>
+<div><h2>Keep a copy</h2><p>Copies all your attendance, marks and notes as one long text. Paste it somewhere safe, such as a message to yourself.</p><button class="btn" id="bcopy">Copy backup</button></div>
+<div><h2>Bring my data back</h2><p>New phone, or lost your data? Paste the copied text here, then press Restore. It replaces what is in the tracker now.</p>
+<textarea id="btext" aria-label="Backup text" placeholder="Paste your backup text here" spellcheck="false" autocomplete="off"></textarea><button class="btn" id="brest">Restore backup</button></div>
+<div><h2>Delete everything</h2><p>Removes your attendance, marks, notes and routine changes. This cannot be undone without a backup.</p><button class="btn" id="bclear">Delete my data</button></div>
+<p id="bmsg" role="status"></p></section>
+</main></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const DAYS=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],MAX=20,WORD={p:'Present',a:'Absent',c:'No class'};
+const DEF={title:'IPE 24, Section A. Level 2, Term 2',
+  courses:[['ME 243','Mechanics of Solids',3],['ME 265','Thermodynamics and Heat Transfer',4],['IPE 205','Manufacturing Processes I',3],['IPE 207','Probability and Statistics',4],['IPE 209','Engineering Economy',2]].map(c=>({id:c[0],code:c[0],name:c[1],cr:c[2]})),
+  times:[{id:2,t:'9:00'},{id:3,t:'10:00'},{id:4,t:'11:00'},{id:5,t:'12:00'}],
+  slots:{Sat2:'ME 265',Sat3:'ME 243',Sun2:'ME 243',Sun3:'ME 265',Sun4:'IPE 207',Sun5:'IPE 207',Mon2:'IPE 205',Mon3:'ME 265',Mon4:'IPE 205',Mon5:'IPE 209',Tue2:'ME 243',Tue3:'IPE 205',Wed2:'ME 265',Wed3:'IPE 209',Wed4:'IPE 207',Wed5:'IPE 207'}};
+const TEACH={Sun4:'SP',Sun5:'SP',Mon2:'NRD',Mon4:'AKMM',Mon5:'SMA',Tue3:'MA',Wed3:'NA',Wed4:'SP',Wed5:'SP'};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plan=cr=>cr>=4?[5,3]:cr>=3?[4,3]:[3,2];
+const key=c=>c.replace(' ','-');
+let S={},col=null,ready=false,edited=false,week=1,undo=[],picked=false;
+const pend={},chain={};
+
+const cfg=()=>({start:'2027-01-02',weeks:14,target:75,ct:{},...S.settings});
+const ctCfg=c=>cfg().ct[c[0]]||plan(c[2]);
+const day=(w,d)=>{const [y,m,n]=cfg().start.split('-').map(Number);return new Date(y,m-1,n+(w-1)*7+d)};
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const W=w=>({m:{},x:[],n:{},...S['w'+w]});
+// C rows are [id, name, credits, code, colour class]; the id never changes, so renaming a course keeps its records.
+let C=[],R=[],T=[],slots=[];
+const colours=list=>{const pre=[];return list.map(c=>{const p=c.code.trim().split(/[\s\d-]/)[0].toUpperCase();if(!pre.includes(p))pre.push(p);return'k'+pre.indexOf(p)%4})};
+function derive(){const g=S.routine||DEF,k=colours(g.courses);
+  C=g.courses.map((c,i)=>[c.id,esc(c.name),c.cr,esc(c.code),k[i]]);
+  T=g.times;slots=[];R=[];DAYS.forEach((n,d)=>{const row=T.map(t=>{const c=C.find(c=>c[0]===g.slots[n+t.id]);if(!c)return 0;const id=n+t.id;slots.push({id,c:c[0],code:c[3],d,t:esc(t.t)});return{id,c,t:esc(t.t),teach:DEF.slots[id]===c[0]&&TEACH[id]||''}});if(row.some(Boolean))R.push({n,d,row})})}
+
+function tally(c,w){let p=0,h=0;const add=s=>{if(s==='p'){p++;h++}else if(s==='a')h++},k=W(w);
+  slots.forEach(s=>s.c===c&&add(k.m[s.id]));k.x.forEach(e=>e.c===c&&add(e.s));return[p,h]}
+function total(c){let p=0,h=0;for(let w=1;w<=cfg().weeks;w++){const t=tally(c,w);p+=t[0];h+=t[1]}return[p,h]}
+function advice(p,h,t){if(!h)return'No classes marked yet';
+  if(p*100>=t*h){const n=Math.floor((p*100-t*h)/t);return n?`Can miss the next ${n} and stay at ${t}%`:`At the limit: attend the next class`}
+  if(t>=100)return'100% is no longer possible';
+  const n=Math.ceil((t*h-100*p)/(100-t));return`Attend the next ${n} to reach ${t}%`}
+function best(marks,n){const got=marks.map((v,i)=>[v,i]).filter(a=>typeof a[0]==='number').sort((a,b)=>b[0]-a[0]).slice(0,n);
+  return{idx:got.map(a=>a[1]),sum:got.reduce((s,a)=>s+a[0],0),n:got.length}}
+
+const KEY='attendance-v1',MODE='attendance-mode';
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+const SLOT=/^(Sat|Sun|Mon|Tue|Wed|Thu|Fri)\d{1,2}$/,CID=/^[A-Za-z][\w -]{0,30}$/;
+function cleanRoutine(o){if(!o||!Array.isArray(o.courses)||!Array.isArray(o.times)||!o.slots||typeof o.slots!=='object')return null;
+  const str=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',ids={},courses=[],times=[],slots={};
+  o.courses.slice(0,20).forEach(c=>{const code=str(c?.code,16);if(!code||typeof c.id!=='string'||!CID.test(c.id)||ids['$'+c.id])return;ids['$'+c.id]=1;courses.push({id:c.id,code,name:str(c.name,80),cr:typeof c.cr==='number'&&c.cr>=.5&&c.cr<=10?c.cr:3})});
+  o.times.slice(0,12).forEach(t=>{if(Number.isInteger(t?.id)&&t.id>0&&t.id<100&&!times.some(x=>x.id===t.id))times.push({id:t.id,t:str(t.t,12)||'Class'})});
+  if(!courses.length||!times.length)return null;
+  DAYS.forEach(n=>times.forEach(t=>{const c=o.slots[n+t.id];if(typeof c==='string'&&ids['$'+c])slots[n+t.id]=c}));
+  return{title:str(o.title,80),courses,times,slots}}
+// Saved, pasted or synced data is untrusted: keep only known fields and valid values.
+function clean(o){const r={},ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:null,num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;o=ob(o)||{};
+  for(let w=1;w<=30;w++){const d=ob(o['w'+w]);if(!d)continue;const m={},n={};
+    Object.entries(ob(d.m)||{}).slice(0,200).forEach(([id,v])=>{if(SLOT.test(id)&&['p','a','c'].includes(v))m[id]=v});Object.entries(ob(d.n)||{}).slice(0,200).forEach(([id,t])=>{if(SLOT.test(id)&&typeof t==='string'&&t)n[id]=t.slice(0,200)});
+    r['w'+w]={m,n,x:(Array.isArray(d.x)?d.x:[]).filter(e=>ob(e)&&CID.test(e.c)).slice(0,100).map(e=>({c:e.c,s:e.s==='a'?'a':'p'}))}}
+  Object.keys(o).filter(k=>/^ct-[A-Za-z][\w-]{0,30}$/.test(k)).slice(0,60).forEach(k=>{const d=ob(o[k]);if(d&&Array.isArray(d.m))r[k]={m:d.m.slice(0,8).map(v=>num(v,0,MAX)?v:null)}});
+  const g=ob(o.settings);if(g){const q={};if(/^20\d\d-\d\d-\d\d$/.test(g.start))q.start=g.start;if(num(g.weeks,1,30))q.weeks=Math.round(g.weeks);if(num(g.target,1,100))q.target=g.target;q.ct={};
+    Object.entries(ob(g.ct)||{}).slice(0,60).forEach(([k,v])=>{if(CID.test(k)&&Array.isArray(v)&&num(v[0],1,8)&&num(v[1],1,v[0]))q.ct[k]=v.slice(0,2).map(Math.round)});r.settings=q}
+  const t=cleanRoutine(o.routine);if(t)r.routine=t;
+  return r}
+
+function store(id,data){S={...S,[id]:data};if(data===null)delete S[id];
+  if(!col){edited=true;put(MODE,'local');$('msg').textContent=put(KEY,JSON.stringify(S))?'Saved on this device':'This browser is blocking storage. Copy a backup before you close the page.';return}
+  pend[id]=(pend[id]||0)+1;$('msg').textContent='Saving…';
+  chain[id]=(chain[id]||Promise.resolve()).then(()=>data===null?col.doc(id).delete():col.doc(id).set(data)).then(()=>{$('msg').textContent='Saved'},()=>{$('msg').textContent='Could not save the last change. Check your connection and make it again.'}).finally(()=>pend[id]--)}
+function change(id,data){if(!ready)return;undo.push([id,S[id]||(id[0]==='w'?{m:{},x:[]}:{m:[]})]);store(id,data);render()}
+
+function grid(){const k=W(week),n=cfg().weeks,last=R.length?R[R.length-1].d:4;
+  $('wk').textContent='Week '+week+' of '+n;$('dates').textContent=fmt(day(week,0))+' to '+fmt(day(week,last))+' '+day(week,last).getFullYear();
+  $('grid').style.gridTemplateColumns=`${innerWidth<641?48:54}px repeat(${T.length},minmax(${T.length>4?'74px':'0'},1fr))`;
+  $('grid').innerHTML=!R.length?'<p style="grid-column:1/-1">Your routine is empty. Press "Edit my routine" to fill it in.</p>':'<div></div>'+T.map(t=>`<div class="h">${esc(t.t)}</div>`).join('')+R.map(r=>`<button class="h day" id="d${r.d}" data-day="${r.d}" aria-label="Mark ${r.n} present">${r.n}<small>${fmt(day(week,r.d))}</small></button>`+r.row.map(s=>{if(!s)return'<div></div>';const v=WORD[k.m[s.id]]?k.m[s.id]:'';
+    return`<button class="c ${s.c[4]}" id="${s.id}" data-slot="${s.id}" data-s="${v}" aria-label="${s.c[3]} ${r.n} ${s.t}: ${WORD[v]||'not marked'}"><b>${s.c[3]}</b><i>${WORD[v]||(s.teach?`<span class="tch">${s.teach}</span>`:'')}</i></button>`}).join('')).join('');
+  $('extra').innerHTML=k.x.map((e,i)=>{const c=C.find(c=>c[0]===e.c);return c?`<button class="c ${c[4]}" id="x${i}" data-x="${i}" data-s="${e.s==='a'?'a':'p'}"><b>${c[3]}</b><i>Extra: ${e.s==='a'?'absent':'present'}</i></button>`:''}).join('')+(k.x.length?'<span class="dim">Tap an absent extra class to remove it.</span>':'');
+  $('eopen').disabled=!ready;$('prev').disabled=week<=1;$('next').disabled=week>=n;$('undo').disabled=!undo.length;$('allp').disabled=$('xadd').disabled=!ready}
+
+let nshape='',nt=0,flush=null;
+function notes(){const k=W(week),off=slots.filter(s=>k.m[s.id]==='c'),sh=week+cfg().start+JSON.stringify(off);
+  if(sh!==nshape){nshape=sh;$('notes').innerHTML=off.length?'<h3>Cancelled this week<span id="nleft"></span></h3>'+off.map(s=>`<label for="nt-${s.id}"><span><b>${s.code}</b>, ${DAYS[s.d]} ${fmt(day(week,s.d))}, ${s.t}</span><input id="nt-${s.id}" data-n="${s.id}" maxlength="200" autocomplete="off" placeholder="Why? Makeup date?"></label>`).join(''):''}
+  off.forEach(s=>{const e=$('nt-'+s.id);e.disabled=!ready;if(e!==document.activeElement)e.value=k.n[s.id]??''});nleft()}
+function nleft(){const a=[...document.querySelectorAll('#notes input')],n=a.filter(e=>!e.value.trim()).length;a.forEach(e=>e.parentElement.classList.toggle('has',!!e.value.trim()));if(a.length)$('nleft').textContent=n?n+(n===1?' note':' notes')+' to write':'All notes written'}
+
+let xshape='';
+function render(){derive();$('ttl').textContent=(S.routine||DEF).title;const xs=JSON.stringify(C);if(xs!==xshape){xshape=xs;$('xc').innerHTML=C.map(c=>`<option value="${c[0]}">${c[3]}</option>`).join('')}const f=document.activeElement?.id,g=cfg();week=Math.min(week,g.weeks);grid();notes();
+  let P=0,H=0;$('tnote').textContent=`The line marks your ${g.target}% target. Classes marked "no class" are not counted.`;
+  $('courses').innerHTML=C.map(c=>{const[p,h]=total(c[0]);P+=p;H+=h;const q=h?p/h*100:0,low=h&&q<g.target;
+    return`<div class="course ${c[4]}"><div><strong>${c[3]}</strong><span class="dim">${c[1]}</span></div><div class="bar"><span style="width:${q}%"></span><i style="left:${g.target}%"></i></div><div class="big ${low?'low':''}">${h?q.toFixed(q%1?1:0)+'%':'–'}</div><div class="say"><div>${p} of ${h} attended</div><div class="dim ${low?'low':''}">${advice(p,h,g.target)}</div></div></div>`}).join('');
+  $('all').textContent=H?(P/H*100).toFixed(1)+'%':'–';
+  const ws=[...Array(g.weeks)].map((_,i)=>i+1);
+  $('weeks').innerHTML='<tr><th class="name">Course</th>'+ws.map(w=>`<th><button id="wb${w}" data-w="${w}" aria-label="Open week ${w}" aria-current="${w===week}">W${w}</button></th>`).join('')+'</tr>'+C.map(c=>`<tr class="${c[4]}"><th class="name">${c[3]}</th>`+ws.map(w=>{const[p,h]=tally(c[0],w);return`<td>${h?`<span class="${p===h?'full':p?'':'miss'}">${p}/${h}</span>`:'·'}</td>`}).join('')+'</tr>').join('');
+  cts();settings();
+  if(f&&document.activeElement?.id!==f)$(f)?.focus({preventScroll:true})}
+
+let shape='';
+function cts(){const sh=JSON.stringify(C.map(c=>[c,ctCfg(c)]));
+  if(sh!==shape){shape=sh;$('cts').innerHTML=C.map(c=>{const[n,b]=ctCfg(c),k=key(c[0]);return`<div class="ct ${c[4]}"><div><strong>${c[3]}</strong><span class="dim">${c[2]} credit${c[2]===1?'':'s'}, best ${b} of ${n}</span></div><div class="row">${[...Array(n)].map((_,i)=>`<label>CT ${i+1}<input id="ct-${k}-${i}" data-ct="${k}" data-i="${i}" inputmode="decimal" autocomplete="off"></label>`).join('')}</div><div><div class="big" id="r-${k}"></div><span class="dim" id="n-${k}"></span></div></div>`}).join('')}
+  let sum=0,cnt=0;C.forEach(c=>{const[n,b]=ctCfg(c),k=key(c[0]),m=((S['ct-'+k]||{}).m||[]).slice(0,n),r=best(m,b);
+    for(let i=0;i<n;i++){const e=$(`ct-${k}-${i}`);e.disabled=!ready;if(e!==document.activeElement&&e.getAttribute('aria-invalid')!=='true')e.value=m[i]??'';e.classList.toggle('best',r.idx.includes(i))}
+    $('r-'+k).textContent=r.n?(r.sum/r.n).toFixed(2).replace(/\.?0+$/,'')+' / '+MAX:'–';
+    $('n-'+k).textContent=!r.n?'No CT marks yet':r.n<b?`Average of ${r.n} so far, ${b-r.n} more to count`:`Best ${b} average, total ${+r.sum.toFixed(2)} of ${b*MAX}`;if(r.n){sum+=r.sum/r.n;cnt++}});
+  $('ctall').textContent=cnt?+(sum/cnt).toFixed(1)+' / '+MAX:'–'}
+
+let sshape='';
+function settings(){const g=cfg();const sh=JSON.stringify(C);if(sh!==sshape){sshape=sh;$('s-ct').innerHTML=C.map(c=>`<div class="row"><b>${c[3]}</b><label>CTs held<input type="number" min="1" max="8" id="sn-${key(c[0])}"></label><label>Best counted<input type="number" min="1" max="8" id="sb-${key(c[0])}"></label></div>`).join('')}
+  const put=(i,v)=>{const e=$(i);e.disabled=!ready;if(e!==document.activeElement)e.value=v};
+  put('s-start',g.start);put('s-weeks',g.weeks);put('s-target',g.target);C.forEach(c=>{const[n,b]=ctCfg(c);put('sn-'+key(c[0]),n);put('sb-'+key(c[0]),b)})}
+
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b||!ready)return;const k=W(week),m={...k.m};
+  if(b.dataset.day)slots.filter(s=>s.d===+b.dataset.day).forEach(s=>m[s.id]='p');
+  else{const s=b.dataset.slot,v={p:'a',a:'c',c:''}[m[s]]??'p';if(v)m[s]=v;else delete m[s]}
+  change('w'+week,{...k,m})};
+$('notes').addEventListener('input',e=>{nleft();const w=week,id=e.target.dataset.n,v=e.target.value;clearTimeout(nt);
+  flush=()=>{clearTimeout(nt);flush=null;const k=W(w);if((k.n[id]||'')!==v.trim())store('w'+w,{...k,n:{...k.n,[id]:v.trim()}})};nt=setTimeout(()=>flush?.(),600)});
+$('notes').addEventListener('focusout',()=>flush?.());
+$('extra').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=W(week),i=+b.dataset.x;
+  change('w'+week,{...k,x:k.x[i].s==='a'?k.x.filter((_,j)=>j!==i):k.x.map((v,j)=>j===i?{c:v.c,s:'a'}:v)})};
+
+$('xadd').onclick=()=>{const k=W(week);change('w'+week,{...k,x:[...k.x,{c:$('xc').value,s:'p'}]})};
+$('allp').onclick=()=>{const k=W(week),m={...k.m};slots.forEach(s=>{if(!m[s.id])m[s.id]='p'});change('w'+week,{...k,m})};
+$('undo').onclick=()=>{const u=undo.pop();if(!u)return;if(u[0][0]==='w'){week=+u[0].slice(1);u[1]={...u[1],n:W(week).n}}store(...u);render()};
+const go=w=>{week=w;picked=true;render()};
+$('prev').onclick=()=>go(week-1);$('next').onclick=()=>go(week+1);
+$('weeks').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.w);$('wk').scrollIntoView({block:'center'})}};
+$('cts').addEventListener('input',e=>{const t=e.target,s=t.value.trim().replace(',','.'),v=s===''?null:Number(s),bad=v!==null&&!(v>=0&&v<=MAX);
+  t.setAttribute('aria-invalid',bad);if(bad){$('n-'+t.dataset.ct).textContent='Enter a mark from 0 to '+MAX;return}
+  const id='ct-'+t.dataset.ct,m=[...((S[id]||{}).m||[])];while(m.length<=+t.dataset.i)m.push(null);if(m[t.dataset.i]===v){cts();return}m[t.dataset.i]=v;store(id,{m});cts()});
+$('set').addEventListener('change',()=>{if(!ready)return;const g=cfg(),n=(i,lo,hi,d)=>{const v=Math.round(+$(i).value);return v>=lo&&v<=hi?v:d},ct={...g.ct};
+  C.forEach(c=>{const o=ctCfg(c),a=n('sn-'+key(c[0]),1,8,o[0]);ct[c[0]]=[a,Math.min(a,n('sb-'+key(c[0]),1,8,o[1]))]});
+  let start=g.start,note='Settings saved';const v=$('s-start').value;
+  if(/^20\d\d-/.test(v)){const[y,m,d]=v.split('-').map(Number),t=new Date(y,m-1,d);const back=(t.getDay()+1)%7;t.setDate(t.getDate()-back);start=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');if(back)note='Week 1 moved to the Saturday of that week'}
+  document.activeElement?.blur();
+  store('settings',{start,weeks:n('s-weeks',1,30,g.weeks),target:n('s-target',1,100,g.target),ct});$('smsg').textContent=note;render()});
+
+function open(){ready=true;if(!picked){const d=Math.floor((new Date()-day(1,0))/864e5/7)+1;week=Math.max(1,Math.min(cfg().weeks,d))}render();view()}
+const twice=(id,ask,run)=>{const b=$(id),t=b.textContent;let h=0;b.onclick=()=>{if(!ready)return;if(h){clearTimeout(h);h=0;b.textContent=t;run();return}b.textContent=ask;h=setTimeout(()=>{h=0;b.textContent=t},4000)}};
+$('bcopy').onclick=async()=>{if(!ready)return;flush?.();const e=$('btext');e.value=JSON.stringify({app:'attendance',data:S});
+  try{await navigator.clipboard.writeText(e.value);$('bmsg').textContent='Backup copied. Paste it somewhere safe.'}catch{e.focus();e.select();$('bmsg').textContent='Select the text in the box and copy it.'}};
+twice('brest','Tap again to replace current data',()=>{let d;try{const o=JSON.parse($('btext').value);if(o.app!=='attendance')throw 0;d=clean(o.data)}catch{$('bmsg').textContent='That is not a backup from this tracker. Paste the whole text.';return}
+  Object.keys(S).forEach(k=>d[k]||store(k,null));Object.keys(d).forEach(k=>store(k,d[k]));undo=[];$('btext').value='';D=null;$('bmsg').textContent='Backup restored';render()});
+twice('bclear','Tap again to delete everything',()=>{Object.keys(S).forEach(k=>store(k,null));undo=[];$('btext').value='';D=null;$('bmsg').textContent='Your data is deleted';render()});
+let D=null,esc2=0;
+const copy=o=>JSON.parse(JSON.stringify(o)),newId=()=>'c'+Date.now().toString(36)+(esc2++),say=t=>{$('emsg').textContent=t};
+const blank=()=>({id:newId(),code:'',name:'',cr:3}),CR=[.75,1,1.5,2,3,4];
+let picked2=null,armed=false;
+const disarm=()=>{armed=false;$('esave').textContent='Save routine';say('')};
+function draft(o){D=copy(o);D.courses.push(blank());picked2=null;$('e-title').value=D.title;$('e-courses').innerHTML='';D.courses.forEach(addRow);egrid();disarm()}
+function addRow(c){const e=document.createElement('div');e.className='ec';e.dataset.id=c.id;const n=$('e-courses').children.length+1;
+  e.innerHTML=`<input id="e-c-${c.id}" data-f="code" maxlength="16" autocomplete="off" placeholder="CSE 101" aria-label="Course ${n} code"><input id="e-n-${c.id}" data-f="name" maxlength="80" autocomplete="off" placeholder="Course name" aria-label="Course ${n} name"><select id="e-r-${c.id}" data-f="cr" aria-label="Course ${n} credits">${[...new Set([...CR,c.cr])].sort((a,b)=>a-b).map(v=>`<option value="${+v}">${+v} credit${v===1?'':'s'}</option>`).join('')}</select><button class="btn" data-del aria-label="Remove course ${n}">×</button>`;
+  e.children[0].value=c.code;e.children[1].value=c.name;e.children[2].value=c.cr;$('e-courses').append(e)}
+function egrid(){const n=D.times.length;$('e-grid').style.gridTemplateColumns=`44px repeat(${n},minmax(${n>4?'74px':'0'},1fr))`;
+  $('e-grid').innerHTML='<span></span>'+D.times.map((t,i)=>`<input id="e-t${i}" data-t="${i}" maxlength="12" autocomplete="off" aria-label="Time ${i+1}">`).join('')+DAYS.map(d=>`<b>${d}</b>`+D.times.map(t=>`<button id="e-${d+t.id}" data-k="${d+t.id}"></button>`).join('')).join('');
+  D.times.forEach((t,i)=>{$('e-t'+i).value=t.t});$('etadd').disabled=n>=12;$('etdel').disabled=n<2;epaint()}
+function epaint(){const list=D.courses.filter(c=>c.code.trim()),k=colours(list),by=id=>list.findIndex(c=>c.id===id);
+  if(by(picked2)<0)picked2=list[0]?.id??null;
+  $('e-pick').innerHTML=list.length?list.map((c,i)=>{const n=Object.values(D.slots).filter(x=>x===c.id).length;return`<button class="${k[i]}" id="e-p-${c.id}" data-p="${c.id}" aria-pressed="${c.id===picked2}">${esc(c.code)}<small>${n} class${n===1?'':'es'}</small></button>`}).join(''):'<p>Write a course in step 1 first.</p>';
+  document.querySelectorAll('#e-grid button').forEach(b=>{const i=by(D.slots[b.dataset.k]);b.className=i<0?'':'on '+k[i];b.textContent=i<0?'':list[i].code;const t=D.times.find(t=>t.id===+b.dataset.k.slice(3));b.setAttribute('aria-label',b.dataset.k.slice(0,3)+' '+t.t+': '+(i<0?'empty':list[i].code))})}
+$('eopen').onclick=()=>{if(ready)location.hash='edit-routine'};
+const leave=()=>{D=null;location.hash='attendance'};
+$('ecancel').onclick=leave;
+$('e-title').oninput=e=>{D.title=e.target.value;disarm()};
+$('e-courses').oninput=e=>{const f=e.target.dataset.f,row=e.target.closest('.ec'),c=D.courses.find(c=>c.id===row.dataset.id);c[f]=f==='cr'?+e.target.value:e.target.value;
+  if(f!=='cr'&&row===$('e-courses').lastElementChild&&D.courses.length<20){const b=blank();D.courses.push(b);addRow(b)}
+  if(f==='code'){if(c.code.trim()&&!Object.values(D.slots).includes(c.id))picked2=c.id;epaint()}disarm()};
+$('e-courses').onclick=e=>{if(e.target.dataset.del===undefined)return;const row=e.target.closest('.ec'),id=row.dataset.id;D.courses=D.courses.filter(c=>c.id!==id);Object.keys(D.slots).forEach(k=>{if(D.slots[k]===id)delete D.slots[k]});row.remove();
+  if(D.courses.length===19&&D.courses[18].code.trim()){const b=blank();D.courses.push(b);addRow(b)}epaint();disarm()};
+$('e-pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;picked2=b.dataset.p;epaint();$('e-p-'+picked2).focus({preventScroll:true})};
+$('e-grid').oninput=e=>{D.times[e.target.dataset.t].t=e.target.value;disarm()};
+$('e-grid').onclick=e=>{const k=e.target.dataset.k;if(!k)return;disarm();if(!picked2)return say('Write a course in step 1 first.');if(D.slots[k]===picked2)delete D.slots[k];else D.slots[k]=picked2;epaint()};
+$('etadd').onclick=()=>{D.times.push({id:Math.max(...D.times.map(t=>t.id))+1,t:''});egrid();disarm();$('e-t'+(D.times.length-1)).focus()};
+$('etdel').onclick=()=>{const t=D.times.pop();DAYS.forEach(n=>delete D.slots[n+t.id]);egrid();disarm()};
+$('eblank').onclick=()=>{draft({title:'',courses:[],times:[8,9,10,11,12].map((h,i)=>({id:i+1,t:h+':00'})),slots:{}});$('e-title').focus()};
+$('edef').onclick=()=>draft(DEF);
+$('ecopy').onclick=async()=>{const g=check();if(!g)return;const e=$('e-code');e.value=JSON.stringify({app:'attendance-routine',routine:g});
+  try{await navigator.clipboard.writeText(e.value);say('Code copied. Send it to your classmates.')}catch{e.focus();e.select();say('Select the code and copy it.')}};
+$('eload').onclick=()=>{let g=null;try{const o=JSON.parse($('e-code').value);if(o.app==='attendance-routine')g=cleanRoutine(o.routine)}catch{}
+  if(!g)return say('That is not a routine code. Paste the whole code.');draft(g);$('e-code').value='';say('Routine loaded. Check it, then press Save routine.')};
+function check(){const list=D.courses.filter(c=>c.code.trim()||c.name.trim()),seen=new Set();
+  if(!list.length){say('Add at least one course.');return null}
+  for(const c of list){const k=c.code.trim().toUpperCase();if(!k){say('Give every course a code, such as CSE 101.');return null}if(seen.has(k)){say(c.code.trim()+' is there twice. Each code must be different.');return null}seen.add(k);
+    if(!(c.cr>=.5&&c.cr<=10)){say('Credits for '+c.code.trim()+' must be from 0.5 to 10.');return null}}
+  return cleanRoutine({...D,courses:list})}
+$('esave').onclick=()=>{if(!ready||!D)return;const g=check();if(!g)return;const old=S.routine||DEF,keep=new Set(g.courses.map(c=>c.id));
+  const lost=old.courses.filter(c=>!keep.has(c.id)&&((S['ct-'+key(c.id)]?.m||[]).some(v=>typeof v==='number')||[...Array(30)].some((_,i)=>{const k=S['w'+(i+1)];return k&&(k.x.some(e=>e.c===c.id)||Object.keys(k.m).some(s=>old.slots[s]===c.id))})));
+  if(lost.length&&!armed){disarm();armed=true;$('esave').textContent='Tap again to save and delete those records';say('You removed '+lost.map(c=>c.code).join(', ')+'. Saving also deletes the attendance and CT marks for '+(lost.length>1?'them':'it')+'. Copy a backup first if you may need them.');return}
+  // A slot that changes course keeps its past classes under the old course, as extra classes.
+  for(let w=1;w<=30;w++){const k=S['w'+w];if(!k)continue;const m={...k.m},n={...k.n},x=k.x.filter(e=>keep.has(e.c));let ch=x.length!==k.x.length;
+    Object.keys(m).forEach(id=>{const was=old.slots[id];if(was===g.slots[id])return;ch=true;if(keep.has(was)&&(m[id]==='p'||m[id]==='a'))x.push({c:was,s:m[id]});delete m[id];delete n[id]});
+    if(ch)store('w'+w,{m,n,x})}
+  old.courses.forEach(c=>{if(!keep.has(c.id)&&S['ct-'+key(c.id)])store('ct-'+key(c.id),null)});
+  if(S.settings?.ct){const ct={...S.settings.ct};let ch=false;Object.keys(ct).forEach(id=>{const a=old.courses.find(c=>c.id===id),b=g.courses.find(c=>c.id===id);if(!b||a&&a.cr!==b.cr){delete ct[id];ch=true}});if(ch)store('settings',{...S.settings,ct})}
+  store('routine',g);undo=[];disarm();render();leave()};
+
+addEventListener('storage',e=>{if(e.key===KEY&&!col&&ready){try{S=clean(JSON.parse(e.newValue))}catch{S={}}render()}});
+
+function local(){try{S=clean(JSON.parse(get(KEY)))}catch{S={}}
+  const ok=put('attendance-test','1');$('msg').textContent=ok?'Changes save on this device automatically.':'This browser is blocking storage. Copy a backup before you close the page.';
+  $('priv').textContent='Your marks and notes stay in this browser on this device. They are not sent to anyone, including the person who shared this page. Anyone using this same browser can see them. Clearing browser data erases them, so copy a backup now and then.';open()}
+async function boot(){render();
+  if(!window.claude?.use)return local();
+  const was=get(MODE);let t=0;
+  if(was==='local')local();
+  else t=setTimeout(()=>{if(was==='account')$('msg').textContent='Still connecting. Editing opens once your saved data arrives.';else local()},was==='account'?10000:6000);
+  const fail=()=>{clearTimeout(t);$('msg').textContent='Could not load your saved data. Reload the page to try again.'};
+  try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=user&&await user.id();
+    const own=db&&id&&(await user.isOwner()||await user.can('data.write')===true);
+    if(!own){clearTimeout(t);if(!ready)local();return}
+    if(edited){$('msg').textContent='Your account data is ready. Reload the page to open it.';return}
+    if(ready){ready=false;S={};render()}
+    clearTimeout(t);t=setTimeout(()=>{$('msg').textContent='Still connecting. Editing opens once your saved data arrives.'},10000);
+    col=db.collection('data/users/'+id);
+    $('priv').textContent='Your marks and notes are saved in your own private space in your Claude account. Other people who open this page start with an empty tracker and cannot see yours.';
+    col.onSnapshot(q=>{const o={};q.docs.forEach(d=>{o[d.id]=d.data()});const n=clean(o);Object.keys(pend).forEach(i=>{if(pend[i]){if(S[i])n[i]=S[i];else delete n[i]}});
+      S=n;if(q.metadata?.fromCache&&!ready){render();return}
+      if(!ready){clearTimeout(t);put(MODE,'account');$('msg').textContent='Changes save to your account automatically.';open()}else render()},fail)
+  }catch{fail()}}
+$('guide').open=get('attendance-guide')!=='hidden';
+$('guide').addEventListener('toggle',()=>put('attendance-guide',$('guide').open?'shown':'hidden'));
+function view(){const v={'#ct-marks':'ct','#edit-routine':'edit','#backup':'backup'}[location.hash]||'attendance',ct=v==='ct';flush?.();
+  if(v==='edit'&&ready&&!D)draft(S.routine||DEF);
+  document.querySelectorAll('[data-v]').forEach(e=>e.hidden=!e.dataset.v.split(' ').includes(v)||v==='edit'&&!ready);
+  [['go-ct',ct],['go-attendance',v==='attendance'],['go-backup',v==='backup']].forEach(([i,on])=>on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current'));
+  $('word').textContent={ct:'CT marks',edit:'Routine',backup:'Backup',attendance:'Attendance'}[v];$('title').textContent={ct:'My CT marks',edit:'Edit my routine',backup:'Privacy and backup',attendance:'My classes'}[v];
+  $('lead').textContent={ct:'Enter each mark to see your best average.',edit:'Two steps, then press Save routine.',backup:'Keep a copy of your data, or bring it back.',attendance:'Choose a class to mark it.'}[v];$('ttl').hidden=v==='edit'||v==='backup';$('bmsg').textContent=''}
+addEventListener('hashchange',()=>{view();scrollTo(0,0)});
+view();boot();
+}
+</script></body></html>
