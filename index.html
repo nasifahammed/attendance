@@ -189,7 +189,7 @@ const DEF={title:'IPE 24, Section A. Level 2, Term 2',
   slots:{Sat2:'ME 265',Sat3:'ME 243',Sun2:'ME 243',Sun3:'ME 265',Sun4:'IPE 207',Sun5:'IPE 207',Mon2:'IPE 205',Mon3:'ME 265',Mon4:'IPE 205',Mon5:'IPE 209',Tue2:'ME 243',Tue3:'IPE 205',Wed2:'ME 265',Wed3:'IPE 209',Wed4:'IPE 207',Wed5:'IPE 207'}};
 const TEACH={Sun4:'SP',Sun5:'SP',Mon2:'NRD',Mon4:'AKMM',Mon5:'SMA',Tue3:'MA',Wed3:'NA',Wed4:'SP',Wed5:'SP'};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const plan=cr=>cr>=4?[5,3]:cr>=3?[4,3]:[3,2];
+const plan=cr=>cr>=4?[5,4]:cr>=3?[4,3]:[3,2];
 const key=c=>c.replace(' ','-');
 let S={},col=null,ready=false,edited=false,week=1,undo=[],picked=false;
 const pend={},chain={};
@@ -210,7 +210,8 @@ function count(el,to,show){const t=tween[el.id]??={v:null};cancelAnimationFrame(
   const t0=performance.now(),step=n=>{const k=Math.min(1,(n-t0)/420),e=1-(1-k)**3;el.textContent=show(k<1?from+(to-from)*e:to);if(k<1)t.f=requestAnimationFrame(step)};t.f=requestAnimationFrame(step)}
 const width={};
 
-const cfg=()=>({start:'2027-01-02',weeks:14,target:90,ct:{},...S.settings});
+// Settings saved before the rules became 90% and best 4 of 5 have no v: an old default in them counts as the new one.
+const cfg=()=>{const s=S.settings,g={start:'2027-01-02',weeks:14,target:90,ct:{},...s};if(s&&!s.v){if(s.target===75)g.target=90;g.ct=Object.fromEntries(Object.entries(g.ct).filter(([,v])=>v[0]!==5||v[1]!==3))}return g};
 const ctCfg=c=>cfg().ct[c[0]]||plan(c[2]);
 const day=(w,d)=>{const [y,m,n]=cfg().start.split('-').map(Number);return new Date(y,m-1,n+(w-1)*7+d)};
 const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -252,7 +253,7 @@ function clean(o){const r={},ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:n
     Object.entries(ob(d.m)||{}).slice(0,200).forEach(([id,v])=>{if(SLOT.test(id)&&['p','a','c'].includes(v))m[id]=v});Object.entries(ob(d.n)||{}).slice(0,200).forEach(([id,t])=>{if(SLOT.test(id)&&typeof t==='string'&&t)n[id]=t.slice(0,200)});
     r['w'+w]={m,n,x:(Array.isArray(d.x)?d.x:[]).filter(e=>ob(e)&&CID.test(e.c)).slice(0,100).map(e=>({c:e.c,s:e.s==='a'?'a':'p'}))}}
   Object.keys(o).filter(k=>/^ct-[A-Za-z][\w-]{0,30}$/.test(k)).slice(0,60).forEach(k=>{const d=ob(o[k]);if(d&&Array.isArray(d.m))r[k]={m:d.m.slice(0,8).map(v=>num(v,0,MAX)?v:null)}});
-  const g=ob(o.settings);if(g){const q={};if(/^20\d\d-\d\d-\d\d$/.test(g.start))q.start=g.start;if(num(g.weeks,1,30))q.weeks=Math.round(g.weeks);if(num(g.target,1,100))q.target=g.target;q.ct={};
+  const g=ob(o.settings);if(g){const q={};if(/^20\d\d-\d\d-\d\d$/.test(g.start))q.start=g.start;if(num(g.weeks,1,30))q.weeks=Math.round(g.weeks);if(num(g.target,1,100))q.target=g.target;if(g.v===2)q.v=2;q.ct={};
     Object.entries(ob(g.ct)||{}).slice(0,60).forEach(([k,v])=>{if(CID.test(k)&&Array.isArray(v)&&num(v[0],1,8)&&num(v[1],1,v[0]))q.ct[k]=v.slice(0,2).map(Math.round)});r.settings=q}
   const t=cleanRoutine(o.routine);if(t)r.routine=t;
   return r}
@@ -335,7 +336,7 @@ $('set').addEventListener('change',()=>{if(!ready)return;const g=cfg(),n=(i,lo,h
   let start=g.start,note='Settings saved';const v=$('s-start').value;
   if(/^20\d\d-/.test(v)){const[y,m,d]=v.split('-').map(Number),t=new Date(y,m-1,d);const back=(t.getDay()+1)%7;t.setDate(t.getDate()-back);start=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');if(back)note='Week 1 moved to the Saturday of that week'}
   document.activeElement?.blur();
-  store('settings',{start,weeks:n('s-weeks',1,30,g.weeks),target:n('s-target',1,100,g.target),ct});$('smsg').textContent=note;render()});
+  store('settings',{start,weeks:n('s-weeks',1,30,g.weeks),target:n('s-target',1,100,g.target),ct,v:2});$('smsg').textContent=note;render()});
 
 function open(){ready=true;if(!picked)week=Math.max(1,Math.min(cfg().weeks,thisWeek()));render();view()}
 const twice=(id,ask,run)=>{const b=$(id),t=b.textContent;let h=0;b.onclick=()=>{if(!ready)return;if(h){clearTimeout(h);h=0;b.textContent=t;run();return}b.textContent=ask;h=setTimeout(()=>{h=0;b.textContent=t},4000)}};
