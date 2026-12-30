@@ -104,6 +104,15 @@ textarea{display:block;width:100%;height:92px;font-size:16px;margin:10px 0;resiz
 #guide{padding:6px 14px}#allp{font-size:14px}#grid{gap:4px}#grid .c{padding:8px 4px}#grid .c b{font-size:13px}#grid .c[data-s=a]{padding:7px 3px}#guide ul{grid-template-columns:1fr 1fr}
 #xc,#xadd,#bcopy,#brest,#bclear,#esave,#ecancel,#ecopy,#eload,#eblank,#edef,#etadd,#etdel{flex:1 1 auto}
 .ec{grid-template-columns:minmax(0,1fr) 126px 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ec [data-f=name]{grid-column:1/-1;grid-row:2}.tch{display:none}.c b{letter-spacing:-.1em}#notes label{grid-template-columns:minmax(0,1fr)}.wrap{display:block}.word{writing-mode:horizontal-tb;transform:none;position:static;justify-self:start;font-size:min(11.4vw,72px);margin:28px 0 0;-webkit-text-stroke-width:1.2px}nav{margin-top:18px;gap:4px}nav a{font-size:13px;letter-spacing:-.03em}header{padding-top:24px!important}}
+/* motion, in the style of nasifahammed.github.io; none of it when the device asks for less motion */
+.ch,.wd{display:inline-block;white-space:pre}
+@media(prefers-reduced-motion:no-preference){
+.ch{animation:drop .8s cubic-bezier(.2,1.25,.35,1) calc(var(--i)*.06s) both,line 7s ease-in-out calc(var(--i)*.14s + 2s) infinite}
+.wd{animation:drop .6s cubic-bezier(.2,1.25,.35,1) calc(var(--i)*.07s + .1s) both}
+nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:border-color .2s,scale .12s}.btn:active,.c:active,#grid .day:active{scale:.95}
+}
+@keyframes drop{from{opacity:0;transform:translateY(-.7em) rotate(-9deg)}}
+@keyframes line{0%,24%,100%{-webkit-text-stroke-color:#d5e8fb}10%{-webkit-text-stroke-color:#5aa2ff}}
 </style></head><body>
 <div class="wrap"><div class="word" id="word" aria-hidden="true">Attendance</div><main>
 <nav aria-label="Sections" data-v="attendance ct backup"><a id="go-attendance" href="#attendance" aria-current="page">Attendance</a><a id="go-ct" href="#ct-marks">CT marks</a><a id="go-backup" href="#backup">Backup</a></nav>
@@ -172,6 +181,22 @@ const plan=cr=>cr>=4?[5,3]:cr>=3?[4,3]:[3,2];
 const key=c=>c.replace(' ','-');
 let S={},col=null,ready=false,edited=false,week=1,undo=[],picked=false;
 const pend={},chain={};
+// Motion: the name drops in letter by letter, the title word by word, then the rest rises in order. Marking a class makes it hop.
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),EASE='cubic-bezier(.2,.8,.3,1)';
+const split=(el,parts,cls)=>{el.textContent='';parts.forEach((t,i)=>{const e=document.createElement('span');e.className=cls;e.style.setProperty('--i',i);e.textContent=t;el.append(cls==='wd'&&i?' ':'',e)})};
+let entering=[],shown='';
+function enter(){entering.forEach(a=>a.cancel());entering=[];if(calm.matches)return;
+  const rise=(e,delay,y=22)=>entering.push(e.animate([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{duration:450,delay,easing:EASE,fill:'backwards'}));
+  let i=0;const seen=e=>{const b=e.getBoundingClientRect();return b.height&&b.top<innerHeight};
+  document.querySelectorAll('header p,#eopen,#inst,header [data-v]>div,#msg,.top,#guide,#courses>*,#cts>*,#bk>div,#set').forEach(e=>{if(seen(e))rise(e,120+Math.min(i++,9)*45)});
+  const n=T.length+1;[...$('grid').children].forEach((e,k)=>{if(e.childNodes.length&&seen(e))rise(e,260+(Math.floor(k/n)+k%n)*35,14)})}
+const hop=(ids)=>{if(!calm.matches)ids.forEach((id,i)=>$(id)?.animate([{transform:'scale(.86)'},{transform:'scale(1.07)',offset:.55},{transform:'none'}],{duration:280,delay:i*30,easing:'ease-out',fill:'backwards'}))};
+const tween={};
+// Counts a figure up or down to its new value instead of jumping.
+function count(el,to,show){const t=tween[el.id]??={v:null};cancelAnimationFrame(t.f);const from=t.v;t.v=to;
+  if(calm.matches||from===null||to===null||from===to||document.hidden){el.textContent=show(to);return}
+  const t0=performance.now(),step=n=>{const k=Math.min(1,(n-t0)/420),e=1-(1-k)**3;el.textContent=show(k<1?from+(to-from)*e:to);if(k<1)t.f=requestAnimationFrame(step)};t.f=requestAnimationFrame(step)}
+const width={};
 
 const cfg=()=>({start:'2027-01-02',weeks:14,target:75,ct:{},...S.settings});
 const ctCfg=c=>cfg().ct[c[0]]||plan(c[2]);
@@ -244,7 +269,8 @@ function render(){derive();$('ttl').textContent=(S.routine||DEF).title;const xs=
   let P=0,H=0;$('tnote').textContent=`The line marks your ${g.target}% target. Classes marked "no class" are not counted.`;
   $('courses').innerHTML=C.map(c=>{const[p,h]=total(c[0]);P+=p;H+=h;const q=h?p/h*100:0,low=h&&q<g.target;
     return`<div class="course ${c[4]}"><div><strong>${c[3]}</strong><span class="dim">${c[1]}</span></div><div class="bar"><span style="width:${q}%"></span><i style="left:${g.target}%"></i></div><div class="big ${low?'low':''}">${h?q.toFixed(q%1?1:0)+'%':'–'}</div><div class="say"><div>${p} of ${h} attended</div><div class="dim ${low?'low':''}">${advice(p,h,g.target)}</div></div></div>`}).join('');
-  $('all').textContent=H?(P/H*100).toFixed(1)+'%':'–';
+  count($('all'),H?P/H*100:null,v=>v===null?'–':v.toFixed(1)+'%');
+  C.forEach((c,i)=>{const e=$('courses').children[i].querySelector('.bar span'),now=e.style.width,was=width[c[0]];width[c[0]]=now;if(was!==undefined&&was!==now&&!calm.matches)e.animate([{width:was},{width:now}],{duration:420,easing:EASE})});
   const ws=[...Array(g.weeks)].map((_,i)=>i+1);
   $('weeks').innerHTML='<tr><th class="name">Course</th>'+ws.map(w=>`<th><button id="wb${w}" data-w="${w}" aria-label="Open week ${w}" aria-current="${w===week}">W${w}</button></th>`).join('')+'</tr>'+C.map(c=>`<tr class="${c[4]}"><th class="name">${c[3]}</th>`+ws.map(w=>{const[p,h]=tally(c[0],w);return`<td>${h?`<span class="${p===h?'full':p?'':'miss'}">${p}/${h}</span>`:'·'}</td>`}).join('')+'</tr>').join('');
   cts();settings();
@@ -257,7 +283,7 @@ function cts(){const sh=JSON.stringify(C.map(c=>[c,ctCfg(c)]));
     for(let i=0;i<n;i++){const e=$(`ct-${k}-${i}`);e.disabled=!ready;if(e!==document.activeElement&&e.getAttribute('aria-invalid')!=='true')e.value=m[i]??'';e.classList.toggle('best',r.idx.includes(i))}
     $('r-'+k).textContent=r.n?(r.sum/r.n).toFixed(2).replace(/\.?0+$/,'')+' / '+MAX:'–';
     $('n-'+k).textContent=!r.n?'No CT marks yet':r.n<b?`Average of ${r.n} so far, ${b-r.n} more to count`:`Best ${b} average, total ${+r.sum.toFixed(2)} of ${b*MAX}`;if(r.n){sum+=r.sum/r.n;cnt++}});
-  $('ctall').textContent=cnt?+(sum/cnt).toFixed(1)+' / '+MAX:'–'}
+  count($('ctall'),cnt?sum/cnt:null,v=>v===null?'–':+v.toFixed(1)+' / '+MAX)}
 
 let sshape='';
 function settings(){const g=cfg();const sh=JSON.stringify(C);if(sh!==sshape){sshape=sh;$('s-ct').innerHTML=C.map(c=>`<div class="row"><b>${c[3]}</b><label>CTs held<input type="number" min="1" max="8" id="sn-${key(c[0])}"></label><label>Best counted<input type="number" min="1" max="8" id="sb-${key(c[0])}"></label></div>`).join('')}
@@ -267,7 +293,7 @@ function settings(){const g=cfg();const sh=JSON.stringify(C);if(sh!==sshape){ssh
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b||!ready)return;const k=W(week),m={...k.m};
   if(b.dataset.day)slots.filter(s=>s.d===+b.dataset.day).forEach(s=>m[s.id]='p');
   else{const s=b.dataset.slot,v={p:'a',a:'c',c:''}[m[s]]??'p';if(v)m[s]=v;else delete m[s]}
-  change('w'+week,{...k,m})};
+  change('w'+week,{...k,m});hop(b.dataset.day?slots.filter(s=>s.d===+b.dataset.day).map(s=>s.id):[b.dataset.slot])};
 $('notes').addEventListener('input',e=>{nleft();const w=week,id=e.target.dataset.n,v=e.target.value;clearTimeout(nt);
   flush=()=>{clearTimeout(nt);flush=null;const k=W(w);if((k.n[id]||'')!==v.trim())store('w'+w,{...k,n:{...k.n,[id]:v.trim()}})};nt=setTimeout(()=>flush?.(),600)});
 $('notes').addEventListener('focusout',()=>flush?.());
@@ -275,9 +301,9 @@ $('extra').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=W
   change('w'+week,{...k,x:k.x[i].s==='a'?k.x.filter((_,j)=>j!==i):k.x.map((v,j)=>j===i?{c:v.c,s:'a'}:v)})};
 
 $('xadd').onclick=()=>{const k=W(week);change('w'+week,{...k,x:[...k.x,{c:$('xc').value,s:'p'}]})};
-$('allp').onclick=()=>{const k=W(week),m={...k.m};slots.forEach(s=>{if(!m[s.id])m[s.id]='p'});change('w'+week,{...k,m})};
+$('allp').onclick=()=>{const k=W(week),m={...k.m};const ids=slots.filter(s=>!m[s.id]).map(s=>s.id);ids.forEach(id=>m[id]='p');change('w'+week,{...k,m});hop(ids)};
 $('undo').onclick=()=>{const u=undo.pop();if(!u)return;if(u[0][0]==='w'){week=+u[0].slice(1);u[1]={...u[1],n:W(week).n}}store(...u);render()};
-const go=w=>{week=w;picked=true;render()};
+const go=w=>{const by=Math.sign(w-week);week=w;picked=true;render();if(by&&!calm.matches)$('grid').animate([{opacity:0,transform:`translateX(${by*36}px)`},{opacity:1,transform:'none'}],{duration:300,easing:EASE})};
 $('prev').onclick=()=>go(week-1);$('next').onclick=()=>go(week+1);
 $('weeks').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.w);$('wk').scrollIntoView({block:'center'})}};
 $('cts').addEventListener('input',e=>{const t=e.target,s=t.value.trim().replace(',','.'),v=s===''?null:Number(s),bad=v!==null&&!(v>=0&&v<=MAX);
@@ -379,8 +405,9 @@ function view(){const v={'#ct-marks':'ct','#edit-routine':'edit','#backup':'back
   if(v==='edit'&&ready&&!D)draft(S.routine||DEF);
   document.querySelectorAll('[data-v]').forEach(e=>e.hidden=!e.dataset.v.split(' ').includes(v)||v==='edit'&&!ready);
   [['go-ct',ct],['go-attendance',v==='attendance'],['go-backup',v==='backup']].forEach(([i,on])=>on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current'));
-  $('word').textContent={ct:'CT marks',edit:'Routine',backup:'Backup',attendance:'Attendance'}[v];$('title').textContent={ct:'My CT marks',edit:'Edit my routine',backup:'Privacy and backup',attendance:'My classes'}[v];
-  $('lead').textContent={ct:'Enter each mark to see your best average.',edit:'Two steps, then press Save routine.',backup:'Keep a copy of your data, or bring it back.',attendance:'Choose a class to mark it.'}[v];$('ttl').hidden=v==='edit'||v==='backup';$('bmsg').textContent=''}
+  if(shown!==v){split($('word'),[...{ct:'CT marks',edit:'Routine',backup:'Backup',attendance:'Attendance'}[v]],'ch');split($('title'),{ct:'My CT marks',edit:'Edit my routine',backup:'Privacy and backup',attendance:'My classes'}[v].split(' '),'wd')}
+  $('lead').textContent={ct:'Enter each mark to see your best average.',edit:'Two steps, then press Save routine.',backup:'Keep a copy of your data, or bring it back.',attendance:'Choose a class to mark it.'}[v];$('ttl').hidden=v==='edit'||v==='backup';$('bmsg').textContent='';
+  if(ready&&shown!==v){shown=v;scrollTo(0,0);enter()}else if(!ready)shown=v===shown?v:''}
 addEventListener('hashchange',()=>{view();scrollTo(0,0)});
 view();boot();
 
