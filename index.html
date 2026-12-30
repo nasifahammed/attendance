@@ -70,7 +70,14 @@ button,a,summary,select{touch-action:manipulation}button{-webkit-user-select:non
 #notes input{border:2px solid #ffcb52;background:#120f06}#notes input::placeholder{color:#e3cf9b;opacity:1}#notes .has input{border-color:rgba(255,203,82,.4)}
 #notes label{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0}
 #notes input{width:100%;font-size:16px}
-.course{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) 100px minmax(0,1.5fr);gap:6px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+#courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.course{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto;gap:0 14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--field)}
+.course .big{font-size:30px}.course small{display:block;margin-top:5px;font:400 14px/1.35 "Geist Mono",Consolas,monospace;letter-spacing:-.02em}.course .dim{display:block;margin-top:2px;line-height:1.35;text-wrap:balance}.course .bar{grid-column:1/-1;height:14px;margin:16px 0 32px}
+.course .bar b{position:absolute;top:100%;left:0;padding-top:3px;translate:-50%;font-size:13px;font-style:normal;font-weight:400;color:var(--dim);white-space:nowrap}
+.course .say{grid-column:1/-1;display:flex}
+.tip{display:flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:99px;background:rgba(190,220,245,.14);font-size:15px;font-weight:600}.tip svg{width:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.edge .tip{background:#ffcf70;color:#231600}.under .tip{background:var(--red);color:#2a0502}.under{border-color:var(--red)}.under .bar span{background:var(--red)}.edge{border-color:#ffcf70}.none .tip{padding-left:12px;color:var(--dim);font-weight:400}
+#sum{margin-top:4px;font-size:17px;font-weight:600}
 .course strong,.ct strong{display:block;font-size:18px}
 .bar{position:relative;height:18px;background:var(--soft);border-radius:9px}
 .bar span{display:block;height:100%;background:var(--strong);border-radius:9px}
@@ -103,7 +110,7 @@ details label{font-size:14px;color:var(--dim)}details input{display:block;font-s
 .main{background:#fff!important;color:var(--on);font-weight:700}
 #msg{min-height:21px}#bk>div{padding:20px 0;border-top:1px solid var(--line)}#bk>div:first-child{border:0;padding-top:0}#bk p{max-width:68ch}#bk .btn{margin-top:12px}#bk #bclear{color:var(--red);border-color:var(--red)}#bmsg{position:sticky;bottom:0;padding:12px 0;font-weight:600;background:var(--solid);box-shadow:0 0 0 100vmax var(--solid);clip-path:inset(0 -100vmax)}#bmsg:empty{display:none}
 textarea{display:block;width:100%;height:92px;font-size:16px;margin:10px 0;resize:vertical}
-@media(max-width:900px){.course{grid-template-columns:minmax(0,1fr) 100px}.course .bar,.course .say{grid-column:1/-1}.course .bar{grid-row:2}.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.band{padding:20px 0}header [data-v] p{display:inline}header [data-v]>div{display:inline-block;margin-right:10px}
 .top,.step,.acts{width:100%}.step{gap:4px}.step>div{flex:1;width:auto}.acts{flex-wrap:nowrap}#allp{flex:1}#undo{order:2}@media(max-width:360px){.step .btn{width:44px}}
 #guide{padding:6px 14px}#grid{gap:4px}#grid .c{padding:8px 4px}#grid .c b{font-size:13px}#grid .c[data-s=a]{padding:7px 3px}#guide ul{grid-template-columns:1fr 1fr}
@@ -137,7 +144,7 @@ nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:
 <div class="row" style="margin-top:10px"><select id="xc" aria-label="Course for the extra class"></select><button class="btn" id="xadd">Add extra class</button></div>
 </section>
 
-<section class="band" data-v="attendance"><h2>Attendance by course</h2><p class="dim" id="tnote"></p><div id="courses" style="margin-top:12px"></div></section>
+<section class="band" data-v="attendance"><h2>Attendance by course</h2><p id="sum"></p><p class="dim">Classes marked "no class" are not counted.</p><div id="courses" style="margin-top:14px"></div></section>
 
 <section class="band" data-v="attendance"><h2>Week by week</h2><p class="dim">Classes attended out of classes held. Tap a week to open it.</p><div class="scroll"><table id="weeks"></table></div></section>
 
@@ -218,10 +225,12 @@ function derive(){const g=S.routine||DEF,k=colours(g.courses);
 function tally(c,w){let p=0,h=0;const add=s=>{if(s==='p'){p++;h++}else if(s==='a')h++},k=W(w);
   slots.forEach(s=>s.c===c&&add(k.m[s.id]));k.x.forEach(e=>e.c===c&&add(e.s));return[p,h]}
 function total(c){let p=0,h=0;for(let w=1;w<=cfg().weeks;w++){const t=tally(c,w);p+=t[0];h+=t[1]}return[p,h]}
-function advice(p,h,t){if(!h)return'No classes marked yet';
-  if(p*100>=t*h){const n=Math.floor((p*100-t*h)/t);return n?`Can miss the next ${n} and stay at ${t}%`:`At the limit: attend the next class`}
-  if(t>=100)return'100% is no longer possible';
-  const n=Math.ceil((t*h-100*p)/(100-t));return`Attend the next ${n} to reach ${t}%`}
+// How a course stands: under the target, on the edge of it, or safe, and what to do next.
+function advice(p,h,t){if(!h)return['none','No classes marked yet'];
+  if(p*100>=t*h){const n=Math.floor((p*100-t*h)/t);return n?['safe',`Can miss ${n} class${n===1?'':'es'}`]:['edge',"Don't miss the next one"]}
+  if(t>=100)return['under','100% is no longer possible'];
+  const n=Math.ceil((t*h-100*p)/(100-t));return['under',n===1?'Attend the next class':`Attend the next ${n}`]}
+const SIGN={safe:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',edge:'<path d="M12 5v9M12 19v.01"/>',under:'<path d="M12 19V5M6 11l6-6 6 6"/>'};
 function best(marks,n){const got=marks.map((v,i)=>[v,i]).filter(a=>typeof a[0]==='number').sort((a,b)=>b[0]-a[0]).slice(0,n);
   return{idx:got.map(a=>a[1]),sum:got.reduce((s,a)=>s+a[0],0),n:got.length}}
 
@@ -276,9 +285,11 @@ function nleft(){const a=[...document.querySelectorAll('#notes input')],n=a.filt
 
 let xshape='';
 function render(){derive();$('ttl').textContent=(S.routine||DEF).title;const xs=JSON.stringify(C);if(xs!==xshape){xshape=xs;$('xc').innerHTML=C.map(c=>`<option value="${c[0]}">${c[3]}</option>`).join('')}const f=document.activeElement?.id,g=cfg();week=Math.min(week,g.weeks);grid();notes();
-  let P=0,H=0;$('tnote').textContent=`The line marks your ${g.target}% target. Classes marked "no class" are not counted.`;
-  $('courses').innerHTML=C.map(c=>{const[p,h]=total(c[0]);P+=p;H+=h;const q=h?p/h*100:0,low=h&&q<g.target;
-    return`<div class="course ${c[4]}"><div><strong>${c[3]}</strong><span class="dim">${c[1]}</span></div><div class="bar"><span style="width:${q}%"></span><i style="left:${g.target}%"></i></div><div class="big ${low?'low':''}">${h?q.toFixed(q%1?1:0)+'%':'–'}</div><div class="say"><div>${p} of ${h} attended</div><div class="dim ${low?'low':''}">${advice(p,h,g.target)}</div></div></div>`}).join('');
+  let P=0,H=0;const at={none:[],safe:[],edge:[],under:[]};
+  $('courses').innerHTML=C.map(c=>{const[p,h]=total(c[0]);P+=p;H+=h;const q=h?p/h*100:0,[how,tip]=advice(p,h,g.target);at[how].push(c[3]);
+    return`<div class="course ${c[4]} ${how}"><div><strong>${c[3]}</strong><span class="dim">${c[1]}</span></div><div class="big">${h?q.toFixed(q%1?1:0)+'%':'–'}${h?`<small aria-label="${p} of ${h} attended">${p} of ${h}</small>`:''}</div><div class="bar"><span style="width:${q}%"></span><i style="left:${g.target}%"><b${g.target>85?' style="translate:-100%"':g.target<15?' style="translate:0"':''}>Target ${g.target}%</b></i></div><div class="say"><div class="tip">${SIGN[how]?`<svg viewBox="0 0 24 24" aria-hidden="true">${SIGN[how]}</svg>`:''}${tip}</div></div></div>`}).join('');
+  const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a.at(-1);
+  $('sum').innerHTML=!H?'Mark some classes to see where you stand.':[at.under.length?`Below ${g.target}%: ${list(at.under)}.`:'',at.edge.length?`No room to miss: ${list(at.edge)}.`:''].filter(Boolean).join(' ')||'You are safe in every course'+(at.none.length?' so far.':'.');
   count($('all'),H?P/H*100:null,v=>v===null?'–':v.toFixed(1)+'%');
   C.forEach((c,i)=>{const e=$('courses').children[i].querySelector('.bar span'),now=e.style.width,was=width[c[0]];width[c[0]]=now;if(was!==undefined&&was!==now&&!calm.matches)e.animate([{width:was},{width:now}],{duration:420,easing:EASE})});
   const ws=[...Array(g.weeks)].map((_,i)=>i+1);
