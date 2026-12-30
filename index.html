@@ -70,9 +70,9 @@ button,a,summary,select{touch-action:manipulation}button{-webkit-user-select:non
 #notes input{border:2px solid #ffcb52;background:#120f06}#notes input::placeholder{color:#e3cf9b;opacity:1}#notes .has input{border-color:rgba(255,203,82,.4)}
 #notes label{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0}
 #notes input{width:100%;font-size:16px}
-#courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+#courses,#cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}#cts{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
 .course{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto;gap:0 14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--field)}
-.course .big{font-size:30px}.course small{display:block;margin-top:5px;font:400 14px/1.35 "Geist Mono",Consolas,monospace;letter-spacing:-.02em}.course .dim{display:block;margin-top:2px;line-height:1.35;text-wrap:balance}.course .bar{grid-column:1/-1;height:14px;margin:16px 0 32px}
+.course .big{font-size:30px}.course small{display:block;margin-top:5px;font:400 14px/1.35 "Geist Mono",Consolas,monospace;letter-spacing:-.02em}.course .dim,.ct .name{display:block;margin-top:5px;color:var(--ink);font-size:15px;font-weight:600;line-height:1.35;text-wrap:balance}.course .bar{grid-column:1/-1;height:14px;margin:16px 0 32px}
 .course .bar b{position:absolute;top:100%;left:0;padding-top:3px;translate:-50%;font-size:13px;font-style:normal;font-weight:400;color:var(--dim);white-space:nowrap}
 .course .say{grid-column:1/-1;display:flex}
 .tip{display:flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:99px;background:rgba(190,220,245,.14);font-size:15px;font-weight:600}.tip svg{width:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -80,7 +80,7 @@ button,a,summary,select{touch-action:manipulation}button{-webkit-user-select:non
 .goal{display:flex;align-items:center;gap:8px;width:fit-content;margin-top:14px;font-weight:600}.goal label{font-size:17px;margin-right:6px}.goal .btn{width:48px;height:48px;padding:0;display:grid;place-items:center}.goal svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
 .goal span{display:flex;align-items:center;justify-content:center;width:92px;height:48px;border:1px solid var(--meS);border-radius:14px;background:var(--field);font:700 20px var(--disp)}.goal span:focus-within{outline:2px solid #fff;outline-offset:2px}@media(max-width:360px){.goal label{font-size:15px;margin:0}.goal span{width:76px}}@supports(field-sizing:content){.goal input{width:auto!important;field-sizing:content}}.goal input{width:50px;min-height:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:end;outline:0;appearance:textfield;-moz-appearance:textfield}.goal input::-webkit-inner-spin-button{display:none}
 #sum{margin-top:4px;font-size:17px;font-weight:600}
-.course strong,.ct strong{display:block;font-size:18px}
+.course strong,.ct strong{display:block;font-size:24px;font-weight:700;line-height:1.15}
 .bar{position:relative;height:18px;background:var(--soft);border-radius:9px}
 .bar span{display:block;height:100%;background:var(--strong);border-radius:9px}
 .bar i{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff}
@@ -92,11 +92,14 @@ th,td{padding:4px;text-align:center}th.name{text-align:start;white-space:nowrap;
 #weeks button:hover{background:var(--head)}#weeks button[aria-current=true]{background:#fff;color:var(--on)}
 #weeks td span{display:block;border-radius:8px;padding:5px 0;background:var(--soft)}
 #weeks td .full{background:var(--strong);color:var(--on)}#weeks td .miss{background:none;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
-.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2.4fr) minmax(0,1.3fr);gap:10px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.ct label{font-size:13px;color:var(--dim);width:58px}.ct input{display:block;width:58px;padding:6px 2px;text-align:center;font-size:16px}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto;gap:0 14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--field)}
+.ct .big{font-size:30px;text-align:end;white-space:nowrap}.ct .big small{display:block;margin-top:5px;font:600 14px/1.35 "Geist Mono",Consolas,monospace;letter-spacing:-.02em}
+.ct .marks{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:10px 6px;margin:16px 0 14px}
+.ct label{font-size:15px;font-weight:600;text-align:center;white-space:nowrap}.ct input{display:block;width:100%;min-width:0;height:52px;margin-top:4px;padding:2px;text-align:center;font-size:18px;font-weight:700;border-color:rgba(190,220,245,.45)}
+@media(max-width:360px){.ct input{font-size:15px}}.ct .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;font-size:15px;font-weight:600}.ct .tip{padding-left:12px}.ct:has([aria-invalid=true]) .tip{background:var(--red);color:#2a0502}
 .ct input.best{background:var(--strong);color:var(--on);border-color:var(--strong);font-weight:700}
 .ct input[aria-invalid=true]{border:2px solid var(--red)}
-.ct .big{text-align:start}
+
 details{border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-size:18px;font-weight:600;min-height:44px}
 details label{font-size:14px;color:var(--dim)}details input{display:block;font-size:16px;color:var(--ink)}
 #set input[type=number]{width:96px}#set .row{align-items:end;margin-bottom:14px}#set .row b{width:76px;padding-bottom:10px}
@@ -112,7 +115,7 @@ details label{font-size:14px;color:var(--dim)}details input{display:block;font-s
 .main{background:#fff!important;color:var(--on);font-weight:700}
 #msg{min-height:21px}#bk>div{padding:20px 0;border-top:1px solid var(--line)}#bk>div:first-child{border:0;padding-top:0}#bk p{max-width:68ch}#bk .btn{margin-top:12px}#bk #bclear{color:var(--red);border-color:var(--red)}#bmsg{position:sticky;bottom:0;padding:12px 0;font-weight:600;background:var(--solid);box-shadow:0 0 0 100vmax var(--solid);clip-path:inset(0 -100vmax)}#bmsg:empty{display:none}
 textarea{display:block;width:100%;height:92px;font-size:16px;margin:10px 0;resize:vertical}
-@media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){}
 @media(max-width:640px){.band{padding:20px 0}header [data-v] p{display:inline}header [data-v]>div{display:inline-block;margin-right:10px}
 .top,.step,.acts{width:100%}.step{gap:4px}.step>div{flex:1;width:auto}.acts{flex-wrap:nowrap}#allp{flex:1}#undo{order:2}@media(max-width:360px){.step .btn{width:44px}}
 #guide{padding:6px 14px}#grid{gap:4px}#grid .c{padding:8px 4px}#grid .c b{font-size:13px}#grid .c[data-s=a]{padding:7px 3px}#guide ul{grid-template-columns:1fr 1fr}
@@ -151,7 +154,7 @@ nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:
 
 <section class="band" data-v="attendance"><h2>Week by week</h2><p class="dim">Classes attended out of classes held. Tap a week to open it.</p><div class="scroll"><table id="weeks"></table></div></section>
 
-<section class="band" data-v="ct" hidden><h2>Marks by course</h2><p class="dim">Each CT is out of 20. Filled boxes are the best ones being counted. Enter 0 for a CT you missed.</p><div id="cts" style="margin-top:12px"></div></section>
+<section class="band" data-v="ct" hidden><h2>Marks by course</h2><p>Write each mark out of 20. Coloured boxes are the best ones being counted. Write 0 for a CT you missed.</p><div id="cts" style="margin-top:14px"></div></section>
 
 <section class="band" id="edit" data-v="edit" hidden style="padding:0">
 <div class="row"><button class="btn" id="eblank">Clear all, start new</button><button class="btn" id="edef">Use IPE 24 Section A routine</button></div>
@@ -303,11 +306,11 @@ function render(){derive();$('ttl').textContent=(S.routine||DEF).title;const xs=
 
 let shape='';
 function cts(){const sh=JSON.stringify(C.map(c=>[c,ctCfg(c)]));
-  if(sh!==shape){shape=sh;$('cts').innerHTML=C.map(c=>{const[n,b]=ctCfg(c),k=key(c[0]);return`<div class="ct ${c[4]}"><div><strong>${c[3]}</strong><span class="dim">${c[2]} credit${c[2]===1?'':'s'}, best ${b} of ${n}</span></div><div class="row">${[...Array(n)].map((_,i)=>`<label>CT ${i+1}<input id="ct-${k}-${i}" data-ct="${k}" data-i="${i}" inputmode="decimal" autocomplete="off"></label>`).join('')}</div><div><div class="big" id="r-${k}"></div><span class="dim" id="n-${k}"></span></div></div>`}).join('')}
+  if(sh!==shape){shape=sh;$('cts').innerHTML=C.map(c=>{const[n,b]=ctCfg(c),k=key(c[0]);return`<div class="ct ${c[4]}"><div><strong>${c[3]}</strong><span class="name">${c[1]}</span></div><div class="big"><span id="r-${k}"></span><small id="a-${k}">out of ${MAX}</small></div><div class="marks">${[...Array(n)].map((_,i)=>`<label>CT ${i+1}<input id="ct-${k}-${i}" data-ct="${k}" data-i="${i}" inputmode="decimal" autocomplete="off"></label>`).join('')}</div><div class="foot"><span>Best ${b} of ${n}</span><div class="tip" id="n-${k}" role="status"></div></div></div>`}).join('')}
   let sum=0,cnt=0;C.forEach(c=>{const[n,b]=ctCfg(c),k=key(c[0]),m=((S['ct-'+k]||{}).m||[]).slice(0,n),r=best(m,b);
     for(let i=0;i<n;i++){const e=$(`ct-${k}-${i}`);e.disabled=!ready;if(e!==document.activeElement&&e.getAttribute('aria-invalid')!=='true')e.value=m[i]??'';e.classList.toggle('best',r.idx.includes(i))}
-    $('r-'+k).textContent=r.n?(r.sum/r.n).toFixed(2).replace(/\.?0+$/,'')+' / '+MAX:'–';
-    $('n-'+k).textContent=!r.n?'No CT marks yet':r.n<b?`Average of ${r.n} so far, ${b-r.n} more to count`:`Best ${b} average, total ${+r.sum.toFixed(2)} of ${b*MAX}`;if(r.n){sum+=r.sum/r.n;cnt++}});
+    $('r-'+k).textContent=r.n?(r.sum/r.n).toFixed(2).replace(/\.?0+$/,''):'–';
+    $('a-'+k).hidden=!r.n;if(!document.querySelector(`[data-ct="${k}"][aria-invalid=true]`))$('n-'+k).textContent=!r.n?'No marks yet':r.n<b?`${b-r.n} more to count`:`Total ${+r.sum.toFixed(2)} of ${b*MAX}`;if(r.n){sum+=r.sum/r.n;cnt++}});
   count($('ctall'),cnt?sum/cnt:null,v=>v===null?'–':+v.toFixed(1)+' / '+MAX)}
 
 let sshape='';
@@ -337,7 +340,7 @@ const go=w=>{const by=Math.sign(w-week);week=w;picked=true;render();if(by&&!calm
 $('prev').onclick=()=>go(week-1);$('next').onclick=()=>go(week+1);$('now').onclick=()=>go(Math.max(1,Math.min(cfg().weeks,thisWeek())));
 $('weeks').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.w);$('wk').scrollIntoView({block:'center'})}};
 $('cts').addEventListener('input',e=>{const t=e.target,s=t.value.trim().replace(',','.'),v=s===''?null:Number(s),bad=v!==null&&!(v>=0&&v<=MAX);
-  t.setAttribute('aria-invalid',bad);if(bad){$('n-'+t.dataset.ct).textContent='Enter a mark from 0 to '+MAX;return}
+  t.setAttribute('aria-invalid',bad);if(bad){$('n-'+t.dataset.ct).textContent='Write 0 to '+MAX;return}
   const id='ct-'+t.dataset.ct,m=[...((S[id]||{}).m||[])];while(m.length<=+t.dataset.i)m.push(null);if(m[t.dataset.i]===v){cts();return}m[t.dataset.i]=v;store(id,{m});cts()});
 $('set').addEventListener('change',()=>{if(!ready)return;const g=cfg(),n=(i,lo,hi,d)=>{const v=Math.round(+$(i).value);return v>=lo&&v<=hi?v:d},ct={...g.ct};
   C.forEach(c=>{const o=ctCfg(c),a=n('sn-'+key(c[0]),1,8,o[0]);ct[c[0]]=[a,Math.min(a,n('sb-'+key(c[0]),1,8,o[1]))]});
