@@ -9,6 +9,7 @@ Track class attendance week by week, and see your best class test (CT) marks.
 - Tap a class to mark it present, absent or not held.
 - See the attendance for each course, and how many classes you can miss.
 - Set your own attendance target. It starts at 90%.
+- Add holidays. Those days are not counted.
 - Write CT marks. The best ones are counted for you.
 - Change the routine for any class, and share it with classmates as a code.
 

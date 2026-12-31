@@ -69,6 +69,8 @@ button,a,summary,select{touch-action:manipulation}button{-webkit-user-select:non
 #try{min-height:120px;padding:14px;border:2px solid var(--meS);border-radius:18px;letter-spacing:-.03em;cursor:pointer;touch-action:manipulation}#try b{font-size:24px}#try i{font-size:17px;font-weight:600}#try[data-s=a]{border-color:var(--red)}#try[data-s=c]{border:2px dashed var(--dim);color:var(--ink)}
 #taps{list-style:none;margin:0;padding:0;display:grid;gap:4px}#taps li{display:flex;align-items:center;gap:12px;padding:6px 12px 6px 6px;border-radius:12px}#taps li.on{background:rgba(125,173,255,.24)}#taps b{display:inline-block;min-width:11.500em}
 #taps svg{width:30px;height:30px;padding:5px;flex:none;border-radius:9px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;border:2px solid transparent}#taps [data-s=p] svg{background:var(--meS);color:var(--on)}#taps [data-s=a] svg{color:var(--red);border-color:var(--red)}#taps [data-s=c] svg{border:2px dashed var(--dim)}#taps [data-s=""] svg{background:var(--me)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:18px}.more>div{padding:14px 16px 16px;border:1px solid var(--line);border-radius:18px;background:var(--field)}.more h3{margin:0;font-size:19px}.more p{margin-bottom:12px;font-size:15px}.more .row{gap:8px}.more select,.more input,.more .btn{flex:1 1 100%;min-width:0}.more>div{display:flex;flex-direction:column}.more .row{margin-top:auto}#hadd{border-color:#ffcf70}
+.hol{display:flex;align-items:center;gap:12px;min-height:76px;max-width:calc(100vw - 80px);padding:8px 12px;border:1px solid #ffcf70;border-radius:14px;background:rgba(255,207,112,.16);color:#ffe2a0}.hol>svg{width:28px;flex:none;fill:none;stroke:#ffcf70;stroke-width:2;stroke-linecap:round}.hol span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}.hol b{display:block;font-size:17px}.hol .btn{padding:6px 12px;font-size:14px;color:var(--ink)}#grid .day:disabled{opacity:1}.chip.sun{background:rgba(255,207,112,.16);color:#ffe2a0;border:1px solid #ffcf70}
 .tips{display:grid;gap:10px;padding:14px 0 10px;border-top:1px solid var(--line)}.tips p{display:flex;align-items:center;gap:12px}.chip{flex:none;width:84px;padding:6px 0;border-radius:10px;background:#1c3350;text-align:center;font-size:14px;font-weight:600}.chip.off{background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 9px);border:1px dashed var(--dim)}
 #grid .day,#e-grid b{position:sticky;left:0;z-index:1;background:#1b3147!important}#grid .day:hover{background:#2c4a68!important}
 #notes{margin-bottom:18px}#notes:not(:empty){padding:0 16px 12px;border:2px solid #ffcb52;border-radius:18px;background:#2b2410;overflow:hidden}
@@ -150,15 +152,17 @@ nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:
 <div class="try"><button class="c k0" id="try"><b>ME 243</b><i>Tap me</i></button>
 <ol id="taps"><li data-s="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>1 tap: Present</b> I was there</span></li><li data-s="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>2 taps: Absent</b> I missed it</span></li><li data-s="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span><b>3 taps: No class</b> It was cancelled</span></li><li data-s=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.300M5 4v4h4"/></svg><span><b>4 taps: Empty</b> Start again</span></li></ol></div>
 <div class="tips"><p><span class="chip">Sat</span><span><b>Went to every class that day?</b> Tap the day name.</span></p>
-<p><span class="chip off">No class</span><span><b>Class cancelled?</b> Mark it No class, then write why under the routine.</span></p></div></details>
+<p><span class="chip off">No class</span><span><b>Class cancelled?</b> Mark it No class, then write why under the routine.</span></p>
+<p><span class="chip sun">Holiday</span><span><b>Whole day off?</b> Add a holiday under the routine.</span></p></div></details>
 <div class="scroll"><div id="grid"></div></div>
 <div id="notes"></div>
 <div class="row" id="extra"></div>
-<div class="row" style="margin-top:10px"><select id="xc" aria-label="Course for the extra class"></select><button class="btn" id="xadd">Add extra class</button></div>
+<div class="more"><div><h3>Holiday</h3><p>The day is not counted in your attendance.</p><div class="row"><select id="hd" aria-label="Day of the holiday"></select><input id="hn" maxlength="60" autocomplete="off" aria-label="Name of the holiday" placeholder="Name, such as Eid"><button class="btn" id="hadd">Add holiday</button></div></div>
+<div><h3>Extra class</h3><p>For a makeup class outside the routine.</p><div class="row"><select id="xc" aria-label="Course for the extra class"></select><button class="btn" id="xadd">Add extra class</button></div></div></div>
 </section>
 
-<section class="band" data-v="overview" hidden><h2>Week by week</h2><p>Classes attended out of classes held. A bright box means you missed none. Tap a week to open it.</p><div class="scroll" id="wscroll"><table id="weeks"></table></div></section>
-<section class="band" data-v="overview" hidden><h2>Attendance by course</h2><p id="sum"></p><p class="dim">Classes marked "no class" are not counted.</p>
+<section class="band" data-v="overview" hidden><h2>Week by week</h2><p>Classes attended out of classes held. A bright box means you missed none, and Off means a holiday. Tap a week to open it.</p><div class="scroll" id="wscroll"><table id="weeks"></table></div></section>
+<section class="band" data-v="overview" hidden><h2>Attendance by course</h2><p id="sum"></p><p class="dim">Holidays and classes marked "no class" are not counted.</p>
 <div class="goal"><label for="s-target">My target</label><button class="btn" id="tdown" aria-label="Lower my target"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span><input type="number" inputmode="numeric" id="s-target" min="1" max="100" aria-label="My target attendance, percent">%</span><button class="btn" id="tup" aria-label="Raise my target"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div id="courses" style="margin-top:14px"></div></section>
 
 
@@ -224,7 +228,9 @@ const cfg=()=>{const s=S.settings,g={start:'2027-01-02',weeks:14,target:90,ct:{}
 const ctCfg=c=>cfg().ct[c[0]]||plan(c[2]);
 const day=(w,d)=>{const [y,m,n]=cfg().start.split('-').map(Number);return new Date(y,m-1,n+(w-1)*7+d)};
 const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-const W=w=>({m:{},x:[],n:{},...S['w'+w]});
+// h holds the holidays of a week: day number and name. Marks on those days stay saved but do not count.
+const W=w=>({m:{},x:[],n:{},h:{},...S['w'+w]});
+const held=(k,s)=>k.h[s.d]===undefined;
 // C rows are [id, name, credits, code, colour class]; the id never changes, so renaming a course keeps its records.
 let C=[],R=[],T=[],slots=[];
 const colours=list=>{const pre=[];return list.map(c=>{const p=c.code.trim().split(/[\s\d-]/)[0].toUpperCase();if(!pre.includes(p))pre.push(p);return'k'+pre.indexOf(p)%4})};
@@ -233,7 +239,7 @@ function derive(){const g=S.routine||DEF,k=colours(g.courses);
   T=g.times;slots=[];R=[];DAYS.forEach((n,d)=>{const row=T.map(t=>{const c=C.find(c=>c[0]===g.slots[n+t.id]);if(!c)return 0;const id=n+t.id;slots.push({id,c:c[0],code:c[3],d,t:esc(t.t)});return{id,c,t:esc(t.t),teach:DEF.slots[id]===c[0]&&TEACH[id]||''}});if(row.some(Boolean))R.push({n,d,row})})}
 
 function tally(c,w){let p=0,h=0;const add=s=>{if(s==='p'){p++;h++}else if(s==='a')h++},k=W(w);
-  slots.forEach(s=>s.c===c&&add(k.m[s.id]));k.x.forEach(e=>e.c===c&&add(e.s));return[p,h]}
+  slots.forEach(s=>s.c===c&&held(k,s)&&add(k.m[s.id]));k.x.forEach(e=>e.c===c&&add(e.s));return[p,h]}
 function total(c){let p=0,h=0;for(let w=1;w<=cfg().weeks;w++){const t=tally(c,w);p+=t[0];h+=t[1]}return[p,h]}
 // How a course stands: under the target, on the edge of it, or safe, and what to do next.
 function advice(p,h,t){if(!h)return['none','No classes marked yet'];
@@ -258,9 +264,9 @@ function cleanRoutine(o){if(!o||!Array.isArray(o.courses)||!Array.isArray(o.time
   return{title:str(o.title,80),courses,times,slots}}
 // Saved, pasted or synced data is untrusted: keep only known fields and valid values.
 function clean(o){const r={},ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:null,num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;o=ob(o)||{};
-  for(let w=1;w<=30;w++){const d=ob(o['w'+w]);if(!d)continue;const m={},n={};
+  for(let w=1;w<=30;w++){const d=ob(o['w'+w]);if(!d)continue;const m={},n={},h={};Object.entries(ob(d.h)||{}).forEach(([i,t])=>{if(/^[0-6]$/.test(i)&&typeof t==='string')h[i]=t.trim().slice(0,60)});
     Object.entries(ob(d.m)||{}).slice(0,200).forEach(([id,v])=>{if(SLOT.test(id)&&['p','a','c'].includes(v))m[id]=v});Object.entries(ob(d.n)||{}).slice(0,200).forEach(([id,t])=>{if(SLOT.test(id)&&typeof t==='string'&&t)n[id]=t.slice(0,200)});
-    r['w'+w]={m,n,x:(Array.isArray(d.x)?d.x:[]).filter(e=>ob(e)&&CID.test(e.c)).slice(0,100).map(e=>({c:e.c,s:e.s==='a'?'a':'p'}))}}
+    r['w'+w]={m,n,h,x:(Array.isArray(d.x)?d.x:[]).filter(e=>ob(e)&&CID.test(e.c)).slice(0,100).map(e=>({c:e.c,s:e.s==='a'?'a':'p'}))}}
   Object.keys(o).filter(k=>/^ct-[A-Za-z][\w-]{0,30}$/.test(k)).slice(0,60).forEach(k=>{const d=ob(o[k]);if(d&&Array.isArray(d.m))r[k]={m:d.m.slice(0,8).map(v=>num(v,0,MAX)?v:null)}});
   const g=ob(o.settings);if(g){const q={};if(/^20\d\d-\d\d-\d\d$/.test(g.start))q.start=g.start;if(num(g.weeks,1,30))q.weeks=Math.round(g.weeks);if(num(g.target,1,100))q.target=g.target;if(g.v===2)q.v=2;q.ct={};
     Object.entries(ob(g.ct)||{}).slice(0,60).forEach(([k,v])=>{if(CID.test(k)&&Array.isArray(v)&&num(v[0],1,8)&&num(v[1],1,v[0]))q.ct[k]=v.slice(0,2).map(Math.round)});r.settings=q}
@@ -277,18 +283,22 @@ function grid(){const k=W(week),n=cfg().weeks,last=R.length?R[R.length-1].d:4;
   $('wk').textContent='Week '+week+' of '+n;$('dates').textContent=fmt(day(week,0))+' to '+fmt(day(week,last))+' '+day(week,last).getFullYear();
   const phone=innerWidth<641,used=T.map((t,i)=>R.some(r=>r.row[i])),wide=phone&&used.filter(Boolean).length>4;
   $('grid').style.gridTemplateColumns=(phone?'44px ':'54px ')+used.map(u=>phone&&!u?'38px':`minmax(${wide?'74px':'0'},1fr)`).join(' ');
-  $('grid').innerHTML=!R.length?'<p style="grid-column:1/-1">Your routine is empty. Press "Edit my routine" to fill it in.</p>':'<div></div>'+T.map(t=>`<div class="h">${esc(t.t)}</div>`).join('')+R.map(r=>`<button class="h day" id="d${r.d}" data-day="${r.d}" aria-label="Mark ${r.n} present">${r.n}<small>${fmt(day(week,r.d))}</small></button>`+r.row.map(s=>{if(!s)return'<div></div>';const v=WORD[k.m[s.id]]?k.m[s.id]:'';
-    return`<button class="c ${s.c[4]}" id="${s.id}" data-slot="${s.id}" data-s="${v}" aria-label="${s.c[3]} ${r.n} ${s.t}: ${WORD[v]||'not marked'}"><b>${s.c[3]}</b><i>${WORD[v]||(s.teach?`<span class="tch">${s.teach}</span>`:'')}</i></button>`}).join('')).join('');
+  $('grid').innerHTML=!R.length?'<p style="grid-column:1/-1">Your routine is empty. Press "Edit my routine" to fill it in.</p>':'<div></div>'+T.map(t=>`<div class="h">${esc(t.t)}</div>`).join('')+R.map(r=>`<button class="h day" id="d${r.d}" data-day="${r.d}" ${k.h[r.d]!==undefined?`disabled aria-label="${r.n}, holiday"`:`aria-label="Mark ${r.n} present"`}>${r.n}<small>${fmt(day(week,r.d))}</small></button>`+(k.h[r.d]!==undefined?`<div class="hol" id="h${r.d}" style="grid-column:span ${T.length}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M19 5l-1.400 1.400M6.400 17.600L5 19"/></svg><span><b>${k.h[r.d]?esc(k.h[r.d]):'Holiday'}</b>${k.h[r.d]?'Holiday':'No classes'}</span><button class="btn" data-off="${r.d}" aria-label="Remove the holiday on ${r.n}">Remove</button></div>`:r.row.map(s=>{if(!s)return'<div></div>';const v=WORD[k.m[s.id]]?k.m[s.id]:'';
+    return`<button class="c ${s.c[4]}" id="${s.id}" data-slot="${s.id}" data-s="${v}" aria-label="${s.c[3]} ${r.n} ${s.t}: ${WORD[v]||'not marked'}"><b>${s.c[3]}</b><i>${WORD[v]||(s.teach?`<span class="tch">${s.teach}</span>`:'')}</i></button>`}).join(''))).join('');
   $('extra').innerHTML=k.x.map((e,i)=>{const c=C.find(c=>c[0]===e.c);return c?`<button class="c ${c[4]}" id="x${i}" data-x="${i}" data-s="${e.s==='a'?'a':'p'}"><b>${c[3]}</b><i>Extra: ${e.s==='a'?'absent':'present'}</i></button>`:''}).join('')+(k.x.length?'<span class="dim">Tap an absent extra class to remove it.</span>':'');
   $('eopen').disabled=!ready;$('prev').disabled=week<=1;$('next').disabled=week>=n;$('xadd').disabled=!ready;
   // The line under the dates is always there, so nothing moves while stepping through the weeks.
   const c=thisWeek(),at=Math.max(1,Math.min(n,c));$('now').disabled=week===at;$('now').textContent=week!==at?'Back to week '+at:c<1?'First week':c>n?'Last week':'This week';
   $('undo').hidden=!undo.length;
-  const m=W(week).m,left=slots.filter(s=>!m[s.id]).length;$('allp').disabled=!ready||!left;$('allp').textContent=slots.length&&!left?'All marked':left<slots.length?'Mark rest present':'Mark all present'}
+  const live=slots.filter(s=>held(k,s)),left=live.filter(s=>!k.m[s.id]).length;$('allp').disabled=!ready||!left;$('allp').textContent=slots.length&&!live.length?'Holiday week':slots.length&&!left?'All marked':left<live.length?'Mark rest present':'Mark all present';
+  const free=R.filter(r=>k.h[r.d]===undefined),opt=free.map(r=>`<option value="${r.d}">${r.n}, ${fmt(day(week,r.d))}</option>`).join('')+(free.length>1?`<option value="all">${free.length<R.length?'All other days':'The whole week'}</option>`:'');
+  if(opt!==hshape){hshape=opt;const h=$('hd'),was=h.value;h.innerHTML=opt||'<option>No day left</option>';const today=Math.floor((new Date()-day(week,0))/864e5)+'';h.value=free.some(r=>r.d+''===today)?today:free.some(r=>r.d+''===was)?was:h.options[0].value}
+  $('hd').disabled=$('hn').disabled=$('hadd').disabled=!ready||!free.length}
+let hshape='';
 const thisWeek=()=>Math.floor((new Date()-day(1,0))/864e5/7)+1;
 
 let nshape='',nt=0,flush=null;
-function notes(){const k=W(week),off=slots.filter(s=>k.m[s.id]==='c'),sh=week+cfg().start+JSON.stringify(off);
+function notes(){const k=W(week),off=slots.filter(s=>held(k,s)&&k.m[s.id]==='c'),sh=week+cfg().start+JSON.stringify(off);
   if(sh!==nshape){nshape=sh;$('notes').innerHTML=off.length?'<h3>Cancelled this week<span id="nleft"></span></h3>'+off.map(s=>`<label for="nt-${s.id}"><span><b>${s.code}</b>, ${DAYS[s.d]} ${fmt(day(week,s.d))}, ${s.t}</span><input id="nt-${s.id}" data-n="${s.id}" maxlength="200" autocomplete="off" placeholder="Why? Makeup date?"></label>`).join(''):''}
   off.forEach(s=>{const e=$('nt-'+s.id);e.disabled=!ready;if(e!==document.activeElement)e.value=k.n[s.id]??''});nleft()}
 function nleft(){const a=[...document.querySelectorAll('#notes input')],n=a.filter(e=>!e.value.trim()).length;a.forEach(e=>e.parentElement.classList.toggle('has',!!e.value.trim()));if(a.length)$('nleft').textContent=n?n+(n===1?' note':' notes')+' to write':'All notes written'}
@@ -301,8 +311,9 @@ function render(){derive();$('ttl').textContent=(S.routine||DEF).title;const xs=
   const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a.at(-1);
   $('sum').innerHTML=!H?'Mark some classes to see where you stand.':[at.under.length?`Below ${g.target}%: ${list(at.under)}.`:'',at.edge.length?`No room to miss: ${list(at.edge)}.`:''].filter(Boolean).join(' ')||'You are safe in every course'+(at.none.length?' so far.':'.');
   C.forEach((c,i)=>{const e=$('courses').children[i].querySelector('.bar span'),now=e.style.width,was=width[c[0]];width[c[0]]=now;if(was!==undefined&&was!==now&&!calm.matches)e.animate([{width:was},{width:now}],{duration:420,easing:EASE})});
+  const off=(c,w)=>{const k=W(w),a=slots.filter(s=>s.c===c);return a.length&&a.every(s=>!held(k,s))};
   const ws=[...Array(g.weeks)].map((_,i)=>i+1);
-  $('weeks').innerHTML='<tr><th class="name">Course</th><th>All</th>'+ws.map(w=>`<th><button id="wb${w}" data-w="${w}" aria-label="Open week ${w}" aria-current="${w===week}">W${w}</button></th>`).join('')+'</tr>'+C.map(c=>`<tr class="${c[4]}"><th class="name">${c[3]}</th><td class="sum">${(([p,h])=>h?+(p/h*100).toFixed(1)+'%':'–')(total(c[0]))}</td>`+ws.map(w=>{const[p,h]=tally(c[0],w);return`<td>${h?`<span class="${p===h?'full':p?'':'miss'}">${p}/${h}</span>`:'·'}</td>`}).join('')+'</tr>').join('');
+  $('weeks').innerHTML='<tr><th class="name">Course</th><th>All</th>'+ws.map(w=>`<th><button id="wb${w}" data-w="${w}" aria-label="Open week ${w}" aria-current="${w===week}">W${w}</button></th>`).join('')+'</tr>'+C.map(c=>`<tr class="${c[4]}"><th class="name">${c[3]}</th><td class="sum">${(([p,h])=>h?+(p/h*100).toFixed(1)+'%':'–')(total(c[0]))}</td>`+ws.map(w=>{const[p,h]=tally(c[0],w);return`<td>${h?`<span class="${p===h?'full':p?'':'miss'}">${p}/${h}</span>`:off(c[0],w)?'<small>Off</small>':'·'}</td>`}).join('')+'</tr>').join('');
   cts();settings();
   if(f&&document.activeElement?.id!==f)$(f)?.focus({preventScroll:true})}
 
@@ -325,6 +336,7 @@ $('tdown').onclick=()=>aim(Math.max(5,Math.ceil(cfg().target/5)*5-5));$('tup').o
 $('s-target').onchange=e=>{const v=Math.round(+e.target.value);e.target.blur();aim(v)};$('s-target').onfocus=e=>e.target.select();
 $('s-target').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b||!ready)return;const k=W(week),m={...k.m};
+  if(b.dataset.off){const h={...k.h};delete h[b.dataset.off];change('w'+week,{...k,h});$('d'+b.dataset.off).focus({preventScroll:true});return}
   if(b.dataset.day)slots.filter(s=>s.d===+b.dataset.day).forEach(s=>m[s.id]='p');
   else{const s=b.dataset.slot,v={p:'a',a:'c',c:''}[m[s]]??'p';if(v)m[s]=v;else delete m[s]}
   change('w'+week,{...k,m});hop(b.dataset.day?slots.filter(s=>s.d===+b.dataset.day).map(s=>s.id):[b.dataset.slot])};
@@ -335,7 +347,10 @@ $('extra').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=W
   change('w'+week,{...k,x:k.x[i].s==='a'?k.x.filter((_,j)=>j!==i):k.x.map((v,j)=>j===i?{c:v.c,s:'a'}:v)})};
 
 $('xadd').onclick=()=>{const k=W(week);change('w'+week,{...k,x:[...k.x,{c:$('xc').value,s:'p'}]})};
-$('allp').onclick=()=>{const k=W(week),m={...k.m};const ids=slots.filter(s=>!m[s.id]).map(s=>s.id);ids.forEach(id=>m[id]='p');change('w'+week,{...k,m});hop(ids)};
+$('hadd').onclick=()=>{const k=W(week),h={...k.h},v=$('hd').value,days=v==='all'?R.map(r=>r.d).filter(d=>h[d]===undefined):[+v];days.forEach(d=>h[d]=$('hn').value.trim());$('hn').value='';change('w'+week,{...k,h});hop(days.map(d=>'h'+d));
+  const e=$('h'+days[0]);if(e.getBoundingClientRect().top<0)e.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})};
+$('hn').onkeydown=e=>{if(e.key==='Enter'&&!$('hadd').disabled)$('hadd').click()};
+$('allp').onclick=()=>{const k=W(week),m={...k.m};const ids=slots.filter(s=>held(k,s)&&!m[s.id]).map(s=>s.id);ids.forEach(id=>m[id]='p');change('w'+week,{...k,m});hop(ids)};
 $('undo').onclick=()=>{const u=undo.pop();if(!u)return;if(u[0][0]==='w'){week=+u[0].slice(1);u[1]={...u[1],n:W(week).n}}store(...u);render();if($('undo').hidden)$('allp').focus({preventScroll:true})};
 const go=w=>{const by=Math.sign(w-week);week=w;picked=true;render();if(by&&!calm.matches)$('grid').animate([{opacity:0,transform:`translateX(${by*36}px)`},{opacity:1,transform:'none'}],{duration:300,easing:EASE})};
 $('prev').onclick=()=>go(week-1);$('next').onclick=()=>go(week+1);$('now').onclick=()=>go(Math.max(1,Math.min(cfg().weeks,thisWeek())));
@@ -403,8 +418,8 @@ $('esave').onclick=()=>{if(!ready||!D)return;const g=check();if(!g)return;const 
   if(lost.length&&!armed){disarm();armed=true;$('esave').textContent='Tap again to save and delete those records';say('You removed '+lost.map(c=>c.code).join(', ')+'. Saving also deletes the attendance and CT marks for '+(lost.length>1?'them':'it')+'. Copy a backup first if you may need them.');return}
   // A slot that changes course keeps its past classes under the old course, as extra classes.
   for(let w=1;w<=30;w++){const k=S['w'+w];if(!k)continue;const m={...k.m},n={...k.n},x=k.x.filter(e=>keep.has(e.c));let ch=x.length!==k.x.length;
-    Object.keys(m).forEach(id=>{const was=old.slots[id];if(was===g.slots[id])return;ch=true;if(keep.has(was)&&(m[id]==='p'||m[id]==='a'))x.push({c:was,s:m[id]});delete m[id];delete n[id]});
-    if(ch)store('w'+w,{m,n,x})}
+    Object.keys(m).forEach(id=>{const was=old.slots[id];if(was===g.slots[id])return;ch=true;if(keep.has(was)&&k.h?.[DAYS.indexOf(id.slice(0,3))]===undefined&&(m[id]==='p'||m[id]==='a'))x.push({c:was,s:m[id]});delete m[id];delete n[id]});
+    if(ch)store('w'+w,{...k,m,n,x})}
   old.courses.forEach(c=>{if(!keep.has(c.id)&&S['ct-'+key(c.id)])store('ct-'+key(c.id),null)});
   if(S.settings?.ct){const ct={...S.settings.ct};let ch=false;Object.keys(ct).forEach(id=>{const a=old.courses.find(c=>c.id===id),b=g.courses.find(c=>c.id===id);if(!b||a&&a.cr!==b.cr){delete ct[id];ch=true}});if(ch)store('settings',{...S.settings,ct})}
   store('routine',g);undo=[];disarm();render();leave()};
