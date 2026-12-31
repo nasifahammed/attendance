@@ -29,14 +29,13 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-to
 nav a{display:grid;place-items:center;min-height:52px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:clamp(14px,2.2vw,19px);text-align:center}
 nav a:hover{background:var(--head)}nav a[aria-current]{background:#fff;color:var(--on)}
 header{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end;padding-top:36px!important}
-h1,h2,#all,#ctall,.big,nav a{font-family:var(--disp);letter-spacing:0}
+h1,h2,.big,nav a{font-family:var(--disp);letter-spacing:0}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}h2{font-size:23px;line-height:1.2;margin:0 0 6px}
 p{margin:0}.dim{color:var(--dim);font-size:14px}
 #eopen,#inst{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:10px 20px 10px 16px;border:0;border-radius:16px;background:#fff;color:#07182a;text-align:start;box-shadow:0 0 0 4px rgba(125,173,255,.35)}#eopen svg,#inst svg{width:28px;flex:none;fill:none;stroke:#1c5fc4;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#eopen b,#eopen small,#inst b,#inst small{display:block;line-height:1.3}#eopen b,#inst b{font-size:18px}#eopen small,#inst small{font-size:14px;color:#33495e}#eopen:hover{box-shadow:0 0 0 4px var(--meS)}#eopen:focus-visible{outline:3px solid #fff;outline-offset:6px}
 #inst{margin-inline-start:8px;background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 2px var(--meS)}#inst svg{stroke:var(--meS)}#inst small{color:var(--dim)}#inst:hover{box-shadow:inset 0 0 0 2px #fff}@media(max-width:640px){#eopen,#inst{display:flex;width:100%;margin-inline-start:0}}
 #ihow{max-width:560px;margin-top:14px;padding:14px 18px;border:1px solid var(--meS);border-radius:16px;background:var(--field)}#ihow ol{margin:6px 0;padding-inline-start:26px}#ihow li{padding:3px 0;font-weight:600}#ihow svg{width:22px;vertical-align:-5px;fill:none;stroke:var(--meS);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #ttl{width:fit-content;margin-top:10px;padding:7px 14px;border-radius:10px;background:rgba(125,173,255,.24);color:#fff;font-size:17px;font-weight:600;text-wrap:pretty;overflow-wrap:anywhere}#ttl:empty{display:none}@media(max-width:640px){#ttl{font-size:15px;padding:7px 12px}}@media(max-width:380px){#ttl{font-size:14px;padding:7px 10px}}
-#all,#ctall{font-size:clamp(36px,6vw,54px);font-weight:700;line-height:1.1}
 button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .btn,select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--field);padding:6px 14px}
@@ -125,7 +124,7 @@ details label{font-size:14px;color:var(--dim)}details input{display:block;font-s
 textarea{display:block;width:100%;height:92px;font-size:16px;margin:10px 0;resize:vertical}
 @media(max-width:900px){}
 @media(max-width:640px){.band{padding:20px 0}header [data-v] p{display:inline}header [data-v]>div{display:inline-block;margin-right:10px}
-.top,.step,.acts{width:100%}.step{gap:4px}.step>div{flex:1;width:auto}.acts{flex-wrap:nowrap}#allp{flex:1}#undo{order:2}@media(max-width:360px){.step .btn{width:44px}}
+.top,.step,.acts{width:100%}.step{gap:4px}.step>div{flex:1;width:auto}.acts{flex-wrap:nowrap}#allp{flex:1}#undo{order:2}header>div{width:100%}#grid .day{padding-inline:0;letter-spacing:-.07em}#grid .day :not(b){font-size:12px;white-space:nowrap}@media(max-width:360px){.step .btn{width:44px}#grid .c i{font-size:11px;letter-spacing:-.09em}}
 #guide{padding:6px 14px}#grid{gap:4px}#grid .c{padding:8px 4px}#grid .c b{font-size:13px}#grid .c[data-s=a]{padding:7px 3px}.try{grid-template-columns:104px minmax(0,1fr);gap:10px}#try{padding:12px 10px}#try b{font-size:19px;letter-spacing:-.06em}#try i{font-size:15px}#taps li{gap:9px;padding:5px 6px 5px 4px}#taps span{line-height:1.25;font-size:14px}#taps b{display:block;min-width:0;font-size:15px}
 #xc,#xadd,#bcopy,#brest,#bclear,#esave,#ecancel,#ecopy,#eload,#eblank,#edef,#etadd,#etdel{flex:1 1 auto}
 .ec{grid-template-columns:minmax(0,1fr) 126px 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ec [data-f=name]{grid-column:1/-1;grid-row:2}.tch{display:none}.c b{letter-spacing:-.1em}#notes label{grid-template-columns:minmax(0,1fr)}.wrap{display:block}.word{writing-mode:horizontal-tb;transform:none;position:static;justify-self:start;font-size:min(11.4vw,72px);margin:28px 0 0;-webkit-text-stroke-width:1.2px}nav{margin-top:18px;gap:2px;grid-template-columns:repeat(4,auto)}nav a{font-size:13px;letter-spacing:-.03em;padding:0 4px}@media(max-width:360px){nav a{font-size:12px;padding:0 2px;letter-spacing:-.05em}}header{padding-top:24px!important}}
@@ -141,7 +140,7 @@ nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:
 </style></head><body>
 <div class="wrap"><div class="word" id="word" aria-hidden="true">Attendance</div><main>
 <nav aria-label="Sections" data-v="attendance overview ct backup"><a id="go-attendance" href="#attendance" aria-current="page">Attendance</a><a id="go-overview" href="#overview">Overview</a><a id="go-ct" href="#ct-marks">CT marks</a><a id="go-backup" href="#backup">Backup</a></nav>
-<header class="band"><div><h1 id="title">My classes</h1><p id="lead">Choose a class to mark it.</p><p class="dim" id="ttl">IPE 24, Section A. Level 2, Term 2</p><button class="btn" id="eopen" data-v="attendance ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20zM14.500 6l3.500 3.500"/></svg><span><b>Edit my routine</b><small>Change courses and class times</small></span></button> <span data-v="attendance ct"><button class="btn" id="inst" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M4.500 20h15"/></svg><span><b>Install app</b><small>Opens without internet</small></span></button></span><div data-v="attendance ct"><div id="ihow" role="status" hidden></div></div></div><div data-v="attendance overview"><div id="all">–</div><p>overall attendance</p></div><div data-v="ct" hidden><div id="ctall">–</div><p>average CT so far</p></div></header>
+<header class="band"><div><h1 id="title">My classes</h1><p id="lead">Choose a class to mark it.</p><p class="dim" id="ttl">IPE 24, Section A. Level 2, Term 2</p><button class="btn" id="eopen" data-v="attendance ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20zM14.500 6l3.500 3.500"/></svg><span><b>Edit my routine</b><small>Change courses and class times</small></span></button> <span data-v="attendance ct"><button class="btn" id="inst" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M4.500 20h15"/></svg><span><b>Install app</b><small>Opens without internet</small></span></button></span><div data-v="attendance ct"><div id="ihow" role="status" hidden></div></div></div></header>
 <p class="dim" id="msg" data-v="attendance ct" role="status">Loading your saved data…</p>
 
 <section class="band" data-v="attendance">
@@ -159,7 +158,7 @@ nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:
 </section>
 
 <section class="band" data-v="overview" hidden><h2>Week by week</h2><p>Classes attended out of classes held. A bright box means you missed none. Tap a week to open it.</p><div class="scroll" id="wscroll"><table id="weeks"></table></div></section>
-<section class="band" data-v="attendance overview"><h2>Attendance by course</h2><p id="sum"></p><p class="dim">Classes marked "no class" are not counted.</p>
+<section class="band" data-v="overview" hidden><h2>Attendance by course</h2><p id="sum"></p><p class="dim">Classes marked "no class" are not counted.</p>
 <div class="goal"><label for="s-target">My target</label><button class="btn" id="tdown" aria-label="Lower my target"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span><input type="number" inputmode="numeric" id="s-target" min="1" max="100" aria-label="My target attendance, percent">%</span><button class="btn" id="tup" aria-label="Raise my target"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div id="courses" style="margin-top:14px"></div></section>
 
 
@@ -215,14 +214,9 @@ let entering=[],shown='';
 function enter(){entering.forEach(a=>a.cancel());entering=[];if(calm.matches)return;
   const rise=(e,delay,y=22)=>entering.push(e.animate([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{duration:450,delay,easing:EASE,fill:'backwards'}));
   let i=0;const seen=e=>{const b=e.getBoundingClientRect();return b.height&&b.top<innerHeight};
-  document.querySelectorAll('header p,#eopen,#inst,header [data-v]>div,#msg,.top,#guide,#wscroll,#courses>*,#cts>*,#bk>div,#set').forEach(e=>{if(seen(e))rise(e,120+Math.min(i++,9)*45)});
+  document.querySelectorAll('header p,#eopen,#inst,#msg,.top,#guide,#wscroll,#courses>*,#cts>*,#bk>div,#set').forEach(e=>{if(seen(e))rise(e,120+Math.min(i++,9)*45)});
   const n=T.length+1;[...$('grid').children].forEach((e,k)=>{if(e.childNodes.length&&seen(e))rise(e,260+(Math.floor(k/n)+k%n)*35,14)})}
 const hop=(ids)=>{if(!calm.matches)ids.forEach((id,i)=>$(id)?.animate([{transform:'scale(.86)'},{transform:'scale(1.07)',offset:.55},{transform:'none'}],{duration:280,delay:i*30,easing:'ease-out',fill:'backwards'}))};
-const tween={};
-// Counts a figure up or down to its new value instead of jumping.
-function count(el,to,show){const t=tween[el.id]??={v:null};cancelAnimationFrame(t.f);const from=t.v;t.v=to;
-  if(calm.matches||from===null||to===null||from===to||document.hidden){el.textContent=show(to);return}
-  const t0=performance.now(),step=n=>{const k=Math.min(1,(n-t0)/420),e=1-(1-k)**3;el.textContent=show(k<1?from+(to-from)*e:to);if(k<1)t.f=requestAnimationFrame(step)};t.f=requestAnimationFrame(step)}
 const width={};
 
 // Settings saved before the rules became 90% and best 4 of 5 have no v: an old default in them counts as the new one.
@@ -301,12 +295,11 @@ function nleft(){const a=[...document.querySelectorAll('#notes input')],n=a.filt
 
 let xshape='';
 function render(){derive();$('ttl').textContent=(S.routine||DEF).title;const xs=JSON.stringify(C);if(xs!==xshape){xshape=xs;$('xc').innerHTML=C.map(c=>`<option value="${c[0]}">${c[3]}</option>`).join('')}const f=document.activeElement?.id,g=cfg();week=Math.min(week,g.weeks);grid();notes();
-  let P=0,H=0;const at={none:[],safe:[],edge:[],under:[]};
-  $('courses').innerHTML=C.map(c=>{const[p,h]=total(c[0]);P+=p;H+=h;const q=h?p/h*100:0,[how,tip]=advice(p,h,g.target);at[how].push(c[3]);
+  let H=0;const at={none:[],safe:[],edge:[],under:[]};
+  $('courses').innerHTML=C.map(c=>{const[p,h]=total(c[0]);H+=h;const q=h?p/h*100:0,[how,tip]=advice(p,h,g.target);at[how].push(c[3]);
     return`<div class="course ${c[4]} ${how}"><div><strong>${c[3]}</strong><span class="dim">${c[1]}</span></div><div class="big">${h?q.toFixed(q%1?1:0)+'%':'–'}${h?`<small aria-label="${p} of ${h} attended">${p} of ${h}</small>`:''}</div><div class="bar"><span style="width:${q}%"></span><i style="left:${g.target}%"><b${g.target>85?' style="translate:-100%"':g.target<15?' style="translate:0"':''}>Target ${g.target}%</b></i></div><div class="say"><div class="tip">${SIGN[how]?`<svg viewBox="0 0 24 24" aria-hidden="true">${SIGN[how]}</svg>`:''}${tip}</div></div></div>`}).join('');
   const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a.at(-1);
   $('sum').innerHTML=!H?'Mark some classes to see where you stand.':[at.under.length?`Below ${g.target}%: ${list(at.under)}.`:'',at.edge.length?`No room to miss: ${list(at.edge)}.`:''].filter(Boolean).join(' ')||'You are safe in every course'+(at.none.length?' so far.':'.');
-  count($('all'),H?P/H*100:null,v=>v===null?'–':v.toFixed(1)+'%');
   C.forEach((c,i)=>{const e=$('courses').children[i].querySelector('.bar span'),now=e.style.width,was=width[c[0]];width[c[0]]=now;if(was!==undefined&&was!==now&&!calm.matches)e.animate([{width:was},{width:now}],{duration:420,easing:EASE})});
   const ws=[...Array(g.weeks)].map((_,i)=>i+1);
   $('weeks').innerHTML='<tr><th class="name">Course</th><th>All</th>'+ws.map(w=>`<th><button id="wb${w}" data-w="${w}" aria-label="Open week ${w}" aria-current="${w===week}">W${w}</button></th>`).join('')+'</tr>'+C.map(c=>`<tr class="${c[4]}"><th class="name">${c[3]}</th><td class="sum">${(([p,h])=>h?+(p/h*100).toFixed(1)+'%':'–')(total(c[0]))}</td>`+ws.map(w=>{const[p,h]=tally(c[0],w);return`<td>${h?`<span class="${p===h?'full':p?'':'miss'}">${p}/${h}</span>`:'·'}</td>`}).join('')+'</tr>').join('');
@@ -316,11 +309,10 @@ function render(){derive();$('ttl').textContent=(S.routine||DEF).title;const xs=
 let shape='';
 function cts(){const sh=JSON.stringify(C.map(c=>[c,ctCfg(c)]));
   if(sh!==shape){shape=sh;$('cts').innerHTML=C.map(c=>{const[n,b]=ctCfg(c),k=key(c[0]);return`<div class="ct ${c[4]}"><div><strong>${c[3]}</strong><span class="name">${c[1]}</span></div><div class="big"><span id="r-${k}"></span><small id="a-${k}">out of ${MAX}</small></div><div class="marks">${[...Array(n)].map((_,i)=>`<label>CT ${i+1}<input id="ct-${k}-${i}" data-ct="${k}" data-i="${i}" inputmode="decimal" autocomplete="off"></label>`).join('')}</div><div class="foot"><span>Best ${b} of ${n}</span><div class="tip" id="n-${k}" role="status"></div></div></div>`}).join('')}
-  let sum=0,cnt=0;C.forEach(c=>{const[n,b]=ctCfg(c),k=key(c[0]),m=((S['ct-'+k]||{}).m||[]).slice(0,n),r=best(m,b);
+  C.forEach(c=>{const[n,b]=ctCfg(c),k=key(c[0]),m=((S['ct-'+k]||{}).m||[]).slice(0,n),r=best(m,b);
     for(let i=0;i<n;i++){const e=$(`ct-${k}-${i}`);e.disabled=!ready;if(e!==document.activeElement&&e.getAttribute('aria-invalid')!=='true')e.value=m[i]??'';e.classList.toggle('best',r.idx.includes(i))}
     $('r-'+k).textContent=r.n?(r.sum/r.n).toFixed(2).replace(/\.?0+$/,''):'–';
-    $('a-'+k).hidden=!r.n;if(!document.querySelector(`[data-ct="${k}"][aria-invalid=true]`))$('n-'+k).textContent=!r.n?'No marks yet':r.n<b?`${b-r.n} more to count`:`Total ${+r.sum.toFixed(2)} of ${b*MAX}`;if(r.n){sum+=r.sum/r.n;cnt++}});
-  count($('ctall'),cnt?sum/cnt:null,v=>v===null?'–':+v.toFixed(1)+' / '+MAX)}
+    $('a-'+k).hidden=!r.n;if(!document.querySelector(`[data-ct="${k}"][aria-invalid=true]`))$('n-'+k).textContent=!r.n?'No marks yet':r.n<b?`${b-r.n} more to count`:`Total ${+r.sum.toFixed(2)} of ${b*MAX}`})}
 
 let sshape='';
 function settings(){const g=cfg();const sh=JSON.stringify(C);if(sh!==sshape){sshape=sh;$('s-ct').innerHTML=C.map(c=>`<div class="row"><b>${c[3]}</b><label>CTs held<input type="number" min="1" max="8" id="sn-${key(c[0])}"></label><label>Best counted<input type="number" min="1" max="8" id="sb-${key(c[0])}"></label></div>`).join('')}
