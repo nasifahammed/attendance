@@ -64,9 +64,13 @@ select option{background:var(--solid)}
 .c[data-s=c] b{text-decoration:line-through}
 #extra .c{width:112px}
 button,a,summary,select{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}
-#guide{padding:8px 16px;border:1px solid var(--line);border-radius:18px;background:var(--field)}#guide summary{display:flex;justify-content:space-between;align-items:center;gap:12px}#guide summary::-webkit-details-marker{display:none}#guide summary::after{content:"Show";font-size:14px;font-weight:400;color:var(--dim);text-decoration:underline}#guide[open] summary::after{content:"Hide"}#guide p+p{margin:6px 0}
-#guide ul{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#guide .c{min-height:0;padding:9px 12px;font-size:15px;letter-spacing:-.03em;justify-content:start}#guide .c b{font-size:15px;text-decoration:none;letter-spacing:-.03em}
+#guide{padding:8px 16px;border:1px solid var(--line);border-radius:18px;background:var(--field)}#guide summary{display:flex;justify-content:space-between;align-items:center;gap:12px}#guide summary::-webkit-details-marker{display:none}#guide summary::after{content:"Show";font-size:14px;font-weight:400;color:var(--dim);text-decoration:underline}#guide[open] summary::after{content:"Hide"}
+#guide summary{font-size:19px}
+.try{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;margin:14px 0}
+#try{min-height:120px;padding:14px;border:2px solid var(--meS);border-radius:18px;letter-spacing:-.03em;cursor:pointer;touch-action:manipulation}#try b{font-size:24px}#try i{font-size:17px;font-weight:600}#try[data-s=a]{border-color:var(--red)}#try[data-s=c]{border:2px dashed var(--dim);color:var(--ink)}
+#taps{list-style:none;margin:0;padding:0;display:grid;gap:4px}#taps li{display:flex;align-items:center;gap:12px;padding:6px 12px 6px 6px;border-radius:12px}#taps li.on{background:rgba(125,173,255,.24)}#taps b{display:inline-block;min-width:11.500em}
+#taps svg{width:30px;height:30px;padding:5px;flex:none;border-radius:9px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;border:2px solid transparent}#taps [data-s=p] svg{background:var(--meS);color:var(--on)}#taps [data-s=a] svg{color:var(--red);border-color:var(--red)}#taps [data-s=c] svg{border:2px dashed var(--dim)}#taps [data-s=""] svg{background:var(--me)}
+.tips{display:grid;gap:10px;padding:14px 0 10px;border-top:1px solid var(--line)}.tips p{display:flex;align-items:center;gap:12px}.chip{flex:none;width:84px;padding:6px 0;border-radius:10px;background:#1c3350;text-align:center;font-size:14px;font-weight:600}.chip.off{background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 9px);border:1px dashed var(--dim)}
 #grid .day,#e-grid b{position:sticky;left:0;z-index:1;background:#1b3147!important}#grid .day:hover{background:#2c4a68!important}
 #notes{margin-bottom:18px}#notes:not(:empty){padding:0 16px 12px;border:2px solid #ffcb52;border-radius:18px;background:#2b2410;overflow:hidden}
 #notes h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:18px;margin:0 -16px 8px;padding:10px 16px;background:#ffcb52;color:#1d1602}#notes h3 span{font-size:15px}
@@ -121,7 +125,7 @@ textarea{display:block;width:100%;height:92px;font-size:16px;margin:10px 0;resiz
 @media(max-width:900px){}
 @media(max-width:640px){.band{padding:20px 0}header [data-v] p{display:inline}header [data-v]>div{display:inline-block;margin-right:10px}
 .top,.step,.acts{width:100%}.step{gap:4px}.step>div{flex:1;width:auto}.acts{flex-wrap:nowrap}#allp{flex:1}#undo{order:2}@media(max-width:360px){.step .btn{width:44px}}
-#guide{padding:6px 14px}#grid{gap:4px}#grid .c{padding:8px 4px}#grid .c b{font-size:13px}#grid .c[data-s=a]{padding:7px 3px}#guide ul{grid-template-columns:1fr 1fr}
+#guide{padding:6px 14px}#grid{gap:4px}#grid .c{padding:8px 4px}#grid .c b{font-size:13px}#grid .c[data-s=a]{padding:7px 3px}.try{grid-template-columns:104px minmax(0,1fr);gap:10px}#try{padding:12px 10px}#try b{font-size:19px;letter-spacing:-.06em}#try i{font-size:15px}#taps li{gap:9px;padding:5px 6px 5px 4px}#taps span{line-height:1.25;font-size:14px}#taps b{display:block;min-width:0;font-size:15px}
 #xc,#xadd,#bcopy,#brest,#bclear,#esave,#ecancel,#ecopy,#eload,#eblank,#edef,#etadd,#etdel{flex:1 1 auto}
 .ec{grid-template-columns:minmax(0,1fr) 126px 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ec [data-f=name]{grid-column:1/-1;grid-row:2}.tch{display:none}.c b{letter-spacing:-.1em}#notes label{grid-template-columns:minmax(0,1fr)}.wrap{display:block}.word{writing-mode:horizontal-tb;transform:none;position:static;justify-self:start;font-size:min(11.4vw,72px);margin:28px 0 0;-webkit-text-stroke-width:1.2px}nav{margin-top:18px;gap:4px}nav a{font-size:13px;letter-spacing:-.03em}header{padding-top:24px!important}}
 /* motion, in the style of nasifahammed.github.io; none of it when the device asks for less motion */
@@ -142,10 +146,11 @@ nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:
 <section class="band" data-v="attendance">
 <div class="row top"><div class="step"><button class="btn" id="prev" aria-label="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="wk" aria-live="polite">Week 1</h2><p class="dim" id="dates"></p><button id="now"></button></div><button class="btn" id="next" aria-label="Next week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="row acts"><button class="btn" id="undo" hidden>Undo</button><button class="btn" id="allp">Mark all present</button></div></div>
-<details id="guide" open><summary>How to mark a class</summary><p>Keep tapping the class box until it shows what you want.</p>
-<ul class="k0"><li class="c" data-s="p"><b>1 tap</b><i>Present</i></li><li class="c" data-s="a"><b>2 taps</b><i>Absent</i></li><li class="c" data-s="c"><b>3 taps</b><i>No class</i></li><li class="c"><b>4 taps</b><i>Empty again</i></li></ul>
-<p><strong>Went to every class that day?</strong> Tap the day name, such as Sat.</p>
-<p><strong>Class cancelled?</strong> Choose No class, then write the reason in the box under the routine.</p></details>
+<details id="guide" open><summary>How to mark a class</summary><p>Tap a class box to change it. Try it on this one, nothing is saved.</p>
+<div class="try"><button class="c k0" id="try"><b>ME 243</b><i>Tap me</i></button>
+<ol id="taps"><li data-s="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>1 tap: Present</b> I was there</span></li><li data-s="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>2 taps: Absent</b> I missed it</span></li><li data-s="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span><b>3 taps: No class</b> It was cancelled</span></li><li data-s=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.300M5 4v4h4"/></svg><span><b>4 taps: Empty</b> Start again</span></li></ol></div>
+<div class="tips"><p><span class="chip">Sat</span><span><b>Went to every class that day?</b> Tap the day name.</span></p>
+<p><span class="chip off">No class</span><span><b>Class cancelled?</b> Mark it No class, then write why under the routine.</span></p></div></details>
 <div class="scroll"><div id="grid"></div></div>
 <div id="notes"></div>
 <div class="row" id="extra"></div>
@@ -435,6 +440,9 @@ async function boot(){render();
       if(!ready){clearTimeout(t);put(MODE,'account');$('msg').textContent='Changes save to your account automatically.';open()}else render()},fail)
   }catch{fail()}}
 matchMedia('(max-width:640px)').addEventListener('change',()=>render());
+// The practice box in the guide goes through the same four states as a real class, and saves nothing.
+const TRY=['','p','a','c'];$('try').onclick=()=>{const b=$('try'),v=TRY[(TRY.indexOf(b.dataset.s||'')+1)%4];if(v)b.dataset.s=v;else delete b.dataset.s;
+  b.lastChild.textContent={p:'Present',a:'Absent',c:'No class','':'Empty'}[v];document.querySelectorAll('#taps li').forEach(l=>l.classList.toggle('on',l.dataset.s===v));hop(['try'])};
 $('guide').open=get('attendance-guide')!=='hidden';
 $('guide').addEventListener('toggle',()=>put('attendance-guide',$('guide').open?'shown':'hidden'));
 function view(){const v={'#ct-marks':'ct','#edit-routine':'edit','#backup':'backup'}[location.hash]||'attendance',ct=v==='ct';flush?.();
