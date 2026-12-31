@@ -32,6 +32,8 @@ header{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;a
 h1,h2,#all,#ctall,.big,nav a{font-family:var(--disp);letter-spacing:0}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}h2{font-size:23px;line-height:1.2;margin:0 0 6px}
 p{margin:0}.dim{color:var(--dim);font-size:14px}
+#eopen{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:10px 20px 10px 16px;border:0;border-radius:16px;background:#fff;color:#07182a;text-align:start;box-shadow:0 0 0 4px rgba(125,173,255,.35)}#eopen svg{width:28px;flex:none;fill:none;stroke:#1c5fc4;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#eopen b,#eopen small{display:block;line-height:1.3}#eopen b{font-size:18px}#eopen small{font-size:14px;color:#33495e}#eopen:hover{box-shadow:0 0 0 4px var(--meS)}#eopen:focus-visible{outline:3px solid #fff;outline-offset:6px}
+#inst{vertical-align:top;min-height:56px}
 #ttl{width:fit-content;margin-top:10px;padding:7px 14px;border-radius:10px;background:rgba(125,173,255,.24);color:#fff;font-size:17px;font-weight:600;text-wrap:pretty;overflow-wrap:anywhere}#ttl:empty{display:none}@media(max-width:640px){#ttl{font-size:15px;padding:7px 12px}}@media(max-width:380px){#ttl{font-size:14px;padding:7px 10px}}
 #all,#ctall{font-size:clamp(36px,6vw,54px);font-weight:700;line-height:1.1}
 button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
@@ -133,7 +135,7 @@ nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:
 </style></head><body>
 <div class="wrap"><div class="word" id="word" aria-hidden="true">Attendance</div><main>
 <nav aria-label="Sections" data-v="attendance ct backup"><a id="go-attendance" href="#attendance" aria-current="page">Attendance</a><a id="go-ct" href="#ct-marks">CT marks</a><a id="go-backup" href="#backup">Backup</a></nav>
-<header class="band"><div><h1 id="title">My classes</h1><p id="lead">Choose a class to mark it.</p><p class="dim" id="ttl">IPE 24, Section A. Level 2, Term 2</p><button class="btn" id="eopen" data-v="attendance ct" style="margin-top:12px">Edit my routine</button> <span data-v="attendance ct"><button class="btn" id="inst" style="margin-top:12px" hidden>Install app</button></span><div data-v="attendance ct"><p id="ihow" role="status" style="margin-top:12px;max-width:46ch" hidden></p></div></div><div data-v="attendance"><div id="all">–</div><p>overall attendance</p></div><div data-v="ct" hidden><div id="ctall">–</div><p>average CT so far</p></div></header>
+<header class="band"><div><h1 id="title">My classes</h1><p id="lead">Choose a class to mark it.</p><p class="dim" id="ttl">IPE 24, Section A. Level 2, Term 2</p><button class="btn" id="eopen" data-v="attendance ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20zM14.500 6l3.500 3.500"/></svg><span><b>Edit my routine</b><small>Change courses and class times</small></span></button> <span data-v="attendance ct"><button class="btn" id="inst" style="margin-top:12px" hidden>Install app</button></span><div data-v="attendance ct"><p id="ihow" role="status" style="margin-top:12px;max-width:46ch" hidden></p></div></div><div data-v="attendance"><div id="all">–</div><p>overall attendance</p></div><div data-v="ct" hidden><div id="ctall">–</div><p>average CT so far</p></div></header>
 <p class="dim" id="msg" data-v="attendance ct" role="status">Loading your saved data…</p>
 
 <section class="band" data-v="attendance">
