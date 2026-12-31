@@ -25,7 +25,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .word{font:700 min(9vw,11vh,104px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px #d5e8fb;writing-mode:vertical-rl;transform:rotate(180deg);position:sticky;top:40px;height:max-content;margin-top:48px;justify-self:center;white-space:nowrap}
 .band{padding:28px 0}
 [hidden]{display:none!important}
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px;padding:6px;border:1px solid var(--line);border-radius:20px;background:var(--field)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:40px;padding:6px;border:1px solid var(--line);border-radius:20px;background:var(--field)}
 nav a{display:grid;place-items:center;min-height:52px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:clamp(14px,2.2vw,19px);text-align:center}
 nav a:hover{background:var(--head)}nav a[aria-current]{background:#fff;color:var(--on)}
 header{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end;padding-top:36px!important}
@@ -95,6 +95,7 @@ button,a,summary,select{touch-action:manipulation}button{-webkit-user-select:non
 .low{color:var(--red)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:4px;text-align:center}th.name{text-align:start;white-space:nowrap;position:sticky;left:0;background:var(--solid);padding-inline:10px 12px}
+#weeks .sum{font-weight:700;padding-inline:8px}#wscroll{margin-top:14px;padding:6px 0;border:1px solid var(--line);border-radius:18px;background:var(--field)}
 #weeks button{min-width:46px;min-height:44px;border:0;background:none;border-radius:12px;font-weight:600;font-size:14px;padding:0}
 #weeks button:hover{background:var(--head)}#weeks button[aria-current=true]{background:#fff;color:var(--on)}
 #weeks td span{display:block;border-radius:8px;padding:5px 0;background:var(--soft)}
@@ -127,7 +128,7 @@ textarea{display:block;width:100%;height:92px;font-size:16px;margin:10px 0;resiz
 .top,.step,.acts{width:100%}.step{gap:4px}.step>div{flex:1;width:auto}.acts{flex-wrap:nowrap}#allp{flex:1}#undo{order:2}@media(max-width:360px){.step .btn{width:44px}}
 #guide{padding:6px 14px}#grid{gap:4px}#grid .c{padding:8px 4px}#grid .c b{font-size:13px}#grid .c[data-s=a]{padding:7px 3px}.try{grid-template-columns:104px minmax(0,1fr);gap:10px}#try{padding:12px 10px}#try b{font-size:19px;letter-spacing:-.06em}#try i{font-size:15px}#taps li{gap:9px;padding:5px 6px 5px 4px}#taps span{line-height:1.25;font-size:14px}#taps b{display:block;min-width:0;font-size:15px}
 #xc,#xadd,#bcopy,#brest,#bclear,#esave,#ecancel,#ecopy,#eload,#eblank,#edef,#etadd,#etdel{flex:1 1 auto}
-.ec{grid-template-columns:minmax(0,1fr) 126px 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ec [data-f=name]{grid-column:1/-1;grid-row:2}.tch{display:none}.c b{letter-spacing:-.1em}#notes label{grid-template-columns:minmax(0,1fr)}.wrap{display:block}.word{writing-mode:horizontal-tb;transform:none;position:static;justify-self:start;font-size:min(11.4vw,72px);margin:28px 0 0;-webkit-text-stroke-width:1.2px}nav{margin-top:18px;gap:4px}nav a{font-size:13px;letter-spacing:-.03em}header{padding-top:24px!important}}
+.ec{grid-template-columns:minmax(0,1fr) 126px 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ec [data-f=name]{grid-column:1/-1;grid-row:2}.tch{display:none}.c b{letter-spacing:-.1em}#notes label{grid-template-columns:minmax(0,1fr)}.wrap{display:block}.word{writing-mode:horizontal-tb;transform:none;position:static;justify-self:start;font-size:min(11.4vw,72px);margin:28px 0 0;-webkit-text-stroke-width:1.2px}nav{margin-top:18px;gap:2px;grid-template-columns:repeat(4,auto)}nav a{font-size:13px;letter-spacing:-.03em;padding:0 4px}@media(max-width:360px){nav a{font-size:12px;padding:0 2px;letter-spacing:-.05em}}header{padding-top:24px!important}}
 /* motion, in the style of nasifahammed.github.io; none of it when the device asks for less motion */
 .ch,.wd{display:inline-block;white-space:pre}
 @media(prefers-reduced-motion:no-preference){
@@ -139,8 +140,8 @@ nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:
 @keyframes line{0%,24%,100%{-webkit-text-stroke-color:#d5e8fb}10%{-webkit-text-stroke-color:#5aa2ff}}
 </style></head><body>
 <div class="wrap"><div class="word" id="word" aria-hidden="true">Attendance</div><main>
-<nav aria-label="Sections" data-v="attendance ct backup"><a id="go-attendance" href="#attendance" aria-current="page">Attendance</a><a id="go-ct" href="#ct-marks">CT marks</a><a id="go-backup" href="#backup">Backup</a></nav>
-<header class="band"><div><h1 id="title">My classes</h1><p id="lead">Choose a class to mark it.</p><p class="dim" id="ttl">IPE 24, Section A. Level 2, Term 2</p><button class="btn" id="eopen" data-v="attendance ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20zM14.500 6l3.500 3.500"/></svg><span><b>Edit my routine</b><small>Change courses and class times</small></span></button> <span data-v="attendance ct"><button class="btn" id="inst" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M4.500 20h15"/></svg><span><b>Install app</b><small>Opens without internet</small></span></button></span><div data-v="attendance ct"><div id="ihow" role="status" hidden></div></div></div><div data-v="attendance"><div id="all">–</div><p>overall attendance</p></div><div data-v="ct" hidden><div id="ctall">–</div><p>average CT so far</p></div></header>
+<nav aria-label="Sections" data-v="attendance overview ct backup"><a id="go-attendance" href="#attendance" aria-current="page">Attendance</a><a id="go-overview" href="#overview">Overview</a><a id="go-ct" href="#ct-marks">CT marks</a><a id="go-backup" href="#backup">Backup</a></nav>
+<header class="band"><div><h1 id="title">My classes</h1><p id="lead">Choose a class to mark it.</p><p class="dim" id="ttl">IPE 24, Section A. Level 2, Term 2</p><button class="btn" id="eopen" data-v="attendance ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20zM14.500 6l3.500 3.500"/></svg><span><b>Edit my routine</b><small>Change courses and class times</small></span></button> <span data-v="attendance ct"><button class="btn" id="inst" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M4.500 20h15"/></svg><span><b>Install app</b><small>Opens without internet</small></span></button></span><div data-v="attendance ct"><div id="ihow" role="status" hidden></div></div></div><div data-v="attendance overview"><div id="all">–</div><p>overall attendance</p></div><div data-v="ct" hidden><div id="ctall">–</div><p>average CT so far</p></div></header>
 <p class="dim" id="msg" data-v="attendance ct" role="status">Loading your saved data…</p>
 
 <section class="band" data-v="attendance">
@@ -157,10 +158,10 @@ nav a{transition:background-color .25s,color .25s}.btn,.c,#grid .day{transition:
 <div class="row" style="margin-top:10px"><select id="xc" aria-label="Course for the extra class"></select><button class="btn" id="xadd">Add extra class</button></div>
 </section>
 
-<section class="band" data-v="attendance"><h2>Attendance by course</h2><p id="sum"></p><p class="dim">Classes marked "no class" are not counted.</p>
+<section class="band" data-v="overview" hidden><h2>Week by week</h2><p>Classes attended out of classes held. A bright box means you missed none. Tap a week to open it.</p><div class="scroll" id="wscroll"><table id="weeks"></table></div></section>
+<section class="band" data-v="attendance overview"><h2>Attendance by course</h2><p id="sum"></p><p class="dim">Classes marked "no class" are not counted.</p>
 <div class="goal"><label for="s-target">My target</label><button class="btn" id="tdown" aria-label="Lower my target"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span><input type="number" inputmode="numeric" id="s-target" min="1" max="100" aria-label="My target attendance, percent">%</span><button class="btn" id="tup" aria-label="Raise my target"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div id="courses" style="margin-top:14px"></div></section>
 
-<section class="band" data-v="attendance"><h2>Week by week</h2><p class="dim">Classes attended out of classes held. Tap a week to open it.</p><div class="scroll"><table id="weeks"></table></div></section>
 
 <section class="band" data-v="ct" hidden><h2>Marks by course</h2><p>Write each mark out of 20. Coloured boxes are the best ones being counted. Write 0 for a CT you missed.</p><div id="cts" style="margin-top:14px"></div></section>
 
@@ -214,7 +215,7 @@ let entering=[],shown='';
 function enter(){entering.forEach(a=>a.cancel());entering=[];if(calm.matches)return;
   const rise=(e,delay,y=22)=>entering.push(e.animate([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{duration:450,delay,easing:EASE,fill:'backwards'}));
   let i=0;const seen=e=>{const b=e.getBoundingClientRect();return b.height&&b.top<innerHeight};
-  document.querySelectorAll('header p,#eopen,#inst,header [data-v]>div,#msg,.top,#guide,#courses>*,#cts>*,#bk>div,#set').forEach(e=>{if(seen(e))rise(e,120+Math.min(i++,9)*45)});
+  document.querySelectorAll('header p,#eopen,#inst,header [data-v]>div,#msg,.top,#guide,#wscroll,#courses>*,#cts>*,#bk>div,#set').forEach(e=>{if(seen(e))rise(e,120+Math.min(i++,9)*45)});
   const n=T.length+1;[...$('grid').children].forEach((e,k)=>{if(e.childNodes.length&&seen(e))rise(e,260+(Math.floor(k/n)+k%n)*35,14)})}
 const hop=(ids)=>{if(!calm.matches)ids.forEach((id,i)=>$(id)?.animate([{transform:'scale(.86)'},{transform:'scale(1.07)',offset:.55},{transform:'none'}],{duration:280,delay:i*30,easing:'ease-out',fill:'backwards'}))};
 const tween={};
@@ -308,7 +309,7 @@ function render(){derive();$('ttl').textContent=(S.routine||DEF).title;const xs=
   count($('all'),H?P/H*100:null,v=>v===null?'–':v.toFixed(1)+'%');
   C.forEach((c,i)=>{const e=$('courses').children[i].querySelector('.bar span'),now=e.style.width,was=width[c[0]];width[c[0]]=now;if(was!==undefined&&was!==now&&!calm.matches)e.animate([{width:was},{width:now}],{duration:420,easing:EASE})});
   const ws=[...Array(g.weeks)].map((_,i)=>i+1);
-  $('weeks').innerHTML='<tr><th class="name">Course</th>'+ws.map(w=>`<th><button id="wb${w}" data-w="${w}" aria-label="Open week ${w}" aria-current="${w===week}">W${w}</button></th>`).join('')+'</tr>'+C.map(c=>`<tr class="${c[4]}"><th class="name">${c[3]}</th>`+ws.map(w=>{const[p,h]=tally(c[0],w);return`<td>${h?`<span class="${p===h?'full':p?'':'miss'}">${p}/${h}</span>`:'·'}</td>`}).join('')+'</tr>').join('');
+  $('weeks').innerHTML='<tr><th class="name">Course</th><th>All</th>'+ws.map(w=>`<th><button id="wb${w}" data-w="${w}" aria-label="Open week ${w}" aria-current="${w===week}">W${w}</button></th>`).join('')+'</tr>'+C.map(c=>`<tr class="${c[4]}"><th class="name">${c[3]}</th><td class="sum">${(([p,h])=>h?+(p/h*100).toFixed(1)+'%':'–')(total(c[0]))}</td>`+ws.map(w=>{const[p,h]=tally(c[0],w);return`<td>${h?`<span class="${p===h?'full':p?'':'miss'}">${p}/${h}</span>`:'·'}</td>`}).join('')+'</tr>').join('');
   cts();settings();
   if(f&&document.activeElement?.id!==f)$(f)?.focus({preventScroll:true})}
 
@@ -346,7 +347,7 @@ $('allp').onclick=()=>{const k=W(week),m={...k.m};const ids=slots.filter(s=>!m[s
 $('undo').onclick=()=>{const u=undo.pop();if(!u)return;if(u[0][0]==='w'){week=+u[0].slice(1);u[1]={...u[1],n:W(week).n}}store(...u);render();if($('undo').hidden)$('allp').focus({preventScroll:true})};
 const go=w=>{const by=Math.sign(w-week);week=w;picked=true;render();if(by&&!calm.matches)$('grid').animate([{opacity:0,transform:`translateX(${by*36}px)`},{opacity:1,transform:'none'}],{duration:300,easing:EASE})};
 $('prev').onclick=()=>go(week-1);$('next').onclick=()=>go(week+1);$('now').onclick=()=>go(Math.max(1,Math.min(cfg().weeks,thisWeek())));
-$('weeks').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.w);$('wk').scrollIntoView({block:'center'})}};
+$('weeks').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.w);location.hash='attendance'}};
 $('cts').addEventListener('input',e=>{const t=e.target,s=t.value.trim().replace(',','.'),v=s===''?null:Number(s),bad=v!==null&&!(v>=0&&v<=MAX);
   t.setAttribute('aria-invalid',bad);if(bad){$('n-'+t.dataset.ct).textContent='Write 0 to '+MAX;return}
   const id='ct-'+t.dataset.ct,m=[...((S[id]||{}).m||[])];while(m.length<=+t.dataset.i)m.push(null);if(m[t.dataset.i]===v){cts();return}m[t.dataset.i]=v;store(id,{m});cts()});
@@ -445,12 +446,12 @@ const TRY=['','p','a','c'];$('try').onclick=()=>{const b=$('try'),v=TRY[(TRY.ind
   b.lastChild.textContent={p:'Present',a:'Absent',c:'No class','':'Empty'}[v];document.querySelectorAll('#taps li').forEach(l=>l.classList.toggle('on',l.dataset.s===v));hop(['try'])};
 $('guide').open=get('attendance-guide')!=='hidden';
 $('guide').addEventListener('toggle',()=>put('attendance-guide',$('guide').open?'shown':'hidden'));
-function view(){const v={'#ct-marks':'ct','#edit-routine':'edit','#backup':'backup'}[location.hash]||'attendance',ct=v==='ct';flush?.();
+function view(){const v={'#overview':'overview','#ct-marks':'ct','#edit-routine':'edit','#backup':'backup'}[location.hash]||'attendance',ct=v==='ct';flush?.();
   if(v==='edit'&&ready&&!D)draft(S.routine||DEF);
   document.querySelectorAll('[data-v]').forEach(e=>e.hidden=!e.dataset.v.split(' ').includes(v)||v==='edit'&&!ready);
-  [['go-ct',ct],['go-attendance',v==='attendance'],['go-backup',v==='backup']].forEach(([i,on])=>on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current'));
-  if(shown!==v){split($('word'),[...{ct:'CT marks',edit:'Routine',backup:'Backup',attendance:'Attendance'}[v]],'ch');split($('title'),{ct:'My CT marks',edit:'Edit my routine',backup:'Privacy and backup',attendance:'My classes'}[v].split(' '),'wd')}
-  $('lead').textContent={ct:'Enter each mark to see your best average.',edit:'Two steps, then press Save routine.',backup:'Keep a copy of your data, or bring it back.',attendance:'Choose a class to mark it.'}[v];$('ttl').hidden=v==='edit'||v==='backup';$('bmsg').textContent='';
+  [['go-ct',ct],['go-attendance',v==='attendance'],['go-overview',v==='overview'],['go-backup',v==='backup']].forEach(([i,on])=>on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current'));
+  if(shown!==v){split($('word'),[...{ct:'CT marks',edit:'Routine',backup:'Backup',overview:'Overview',attendance:'Attendance'}[v]],'ch');split($('title'),{ct:'My CT marks',edit:'Edit my routine',backup:'Privacy and backup',overview:'My overview',attendance:'My classes'}[v].split(' '),'wd')}
+  $('lead').textContent={ct:'Enter each mark to see your best average.',edit:'Two steps, then press Save routine.',backup:'Keep a copy of your data, or bring it back.',overview:'See every week and every course in one place.',attendance:'Choose a class to mark it.'}[v];$('ttl').hidden=v==='edit'||v==='backup';$('bmsg').textContent='';
   if(ready&&shown!==v){shown=v;scrollTo(0,0);enter()}else if(!ready)shown=v===shown?v:''}
 addEventListener('hashchange',()=>{view();scrollTo(0,0)});
 view();boot();
